@@ -36,6 +36,9 @@ class MainMenuFragment : Fragment() {
         binding.btnExit.setOnClickListener {
             requireActivity().finish()
         }
+        binding.btnHowToPlay.setOnClickListener {
+            findNavController().navigate(R.id.action_mainMenu_to_howToPlay)
+        }
     }
 
     override fun onDestroyView() {

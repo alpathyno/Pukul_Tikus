@@ -24,6 +24,7 @@ class GameEngine private constructor(
         fun onMoleShown(hole: Int, type: MoleType)
         fun onMoleHidden(hole: Int)
         fun onScoreChanged(score: Int)
+        fun onMoleHit(hole: Int, type: MoleType)
         fun onLivesChanged(lives: Int)
         fun onTimeChanged(secondsLeft: Int)
         fun onGameOver(score: Int, lives: Int, win: Boolean)
@@ -111,7 +112,7 @@ class GameEngine private constructor(
     fun onHoleTapped(hole: Int) {
         if (!running || hole != activeHole) return
         handler.removeCallbacks(hideRunnable)
-
+        listener.onMoleHit(activeHole, activeType)
         when (activeType) {
             MoleType.NORMAL -> {
                 score += NORMAL_POINTS

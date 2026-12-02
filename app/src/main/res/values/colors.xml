@@ -10,4 +10,6 @@
     <color name="px_btn_light">#FFB45C</color>
     <color name="px_btn_shade">#B5611A</color>
     <color name="px_btn_pressed">#D97A1F</color>
+    <color name="px_panel_light">#B07A42</color>
+    <color name="px_panel_dark">#5E3A1A</color>
 </resources>

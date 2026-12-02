@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.example.pukul_tikus.game.SoundPlayer
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.pukul_tikus.data.SettingsRepository
@@ -32,7 +33,10 @@ class SettingsFragment : Fragment() {
         binding.switchSfx.isChecked = settings.sfxOn
         binding.switchVibration.isChecked = settings.vibrationOn
 
-        binding.switchMusic.setOnCheckedChangeListener { _, checked -> settings.musicOn = checked }
+        binding.switchMusic.setOnCheckedChangeListener { _, checked ->
+            settings.musicOn = checked
+            SoundPlayer.setMusicEnabled(checked)
+        }
         binding.switchSfx.setOnCheckedChangeListener { _, checked -> settings.sfxOn = checked }
         binding.switchVibration.setOnCheckedChangeListener { _, checked -> settings.vibrationOn = checked }
 

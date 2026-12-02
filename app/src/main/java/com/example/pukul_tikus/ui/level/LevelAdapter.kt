@@ -2,9 +2,12 @@ package com.example.pukul_tikus.ui.level
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import com.example.pukul_tikus.game.SoundPlayer
 import androidx.recyclerview.widget.RecyclerView
 import com.example.pukul_tikus.data.Level
 import com.example.pukul_tikus.data.ProgressRepository
+import android.view.View
+import com.example.pukul_tikus.ui.PixelUi
 import com.example.pukul_tikus.databinding.ItemLevelBinding
 
 class LevelAdapter(
@@ -30,15 +33,19 @@ class LevelAdapter(
         with(holder.binding) {
             if (unlocked) {
                 tvLevelNumber.text = level.number.toString()
-                tvStars.text = "★".repeat(stars) + "☆".repeat(3 - stars)
+                starsRow.visibility = View.VISIBLE
+                PixelUi.setStars(root.context, listOf(ivStar1, ivStar2, ivStar3), stars)
                 root.alpha = 1f
             } else {
                 tvLevelNumber.text = "🔒"
-                tvStars.text = ""
+                starsRow.visibility = View.INVISIBLE
                 root.alpha = 0.5f
             }
             root.setOnClickListener {
-                if (unlocked) onLevelClick(level)
+                if (unlocked) {
+                    SoundPlayer.play(SoundPlayer.Sfx.CLICK)
+                    onLevelClick(level)
+                }
             }
         }
     }

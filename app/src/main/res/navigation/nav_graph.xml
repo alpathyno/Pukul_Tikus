@@ -16,7 +16,16 @@
         <action
             android:id="@+id/action_mainMenu_to_settings"
             app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_mainMenu_to_howToPlay"
+            app:destination="@id/howToPlayFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/howToPlayFragment"
+        android:name="com.example.pukul_tikus.ui.howto.HowToPlayFragment"
+        android:label="HowToPlayFragment"
+        tools:layout="@layout/fragment_how_to_play" />
 
     <fragment
         android:id="@+id/settingsFragment"
