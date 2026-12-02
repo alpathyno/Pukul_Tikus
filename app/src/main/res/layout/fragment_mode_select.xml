@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/grass_dark"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="48dp"
+        android:text="PILIH MODE"
+        android:textColor="@color/gold"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <androidx.appcompat.widget.AppCompatButton style="@style/PixelButton"
+        android:id="@+id/btnLevelMode"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:text="Mode Level" />
+
+    <androidx.appcompat.widget.AppCompatButton style="@style/PixelButton"
+        android:id="@+id/btnEndlessMode"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Mode Endless" />
+
+    <androidx.appcompat.widget.AppCompatButton style="@style/PixelButton"
+        android:id="@+id/btnBack"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Kembali" />
+</LinearLayout>

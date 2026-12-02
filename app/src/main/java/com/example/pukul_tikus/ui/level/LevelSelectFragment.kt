@@ -1,0 +1,53 @@
+package com.example.pukul_tikus.ui.level
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.core.os.bundleOf
+import com.example.pukul_tikus.R
+import androidx.recyclerview.widget.GridLayoutManager
+import com.example.pukul_tikus.data.LevelRepository
+import com.example.pukul_tikus.data.ProgressRepository
+import com.example.pukul_tikus.databinding.FragmentLevelSelectBinding
+
+class LevelSelectFragment : Fragment() {
+
+    private var _binding: FragmentLevelSelectBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentLevelSelectBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val progress = ProgressRepository(requireContext())
+
+        binding.rvLevels.layoutManager = GridLayoutManager(requireContext(), 3)
+        binding.rvLevels.adapter = LevelAdapter(LevelRepository.levels, progress) { level ->
+            findNavController().navigate(
+                R.id.action_levelSelect_to_game,
+                bundleOf("levelNumber" to level.number)
+            )
+        }
+
+        binding.btnBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

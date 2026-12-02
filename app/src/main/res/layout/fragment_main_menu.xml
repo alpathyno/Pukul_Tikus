@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/grass_dark"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MoMole"
+        android:textColor="@color/gold"
+        android:textSize="36sp"
+        android:gravity="center"
+        android:lineSpacingExtra="8dp"
+        android:textStyle="bold"
+        android:layout_marginBottom="48dp" />
+
+    <androidx.appcompat.widget.AppCompatButton style="@style/PixelButton"
+        android:id="@+id/btnPlay"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:text="Main" />
+
+    <androidx.appcompat.widget.AppCompatButton style="@style/PixelButton"
+        android:id="@+id/btnSettings"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Pengaturan" />
+
+    <androidx.appcompat.widget.AppCompatButton style="@style/PixelButton"
+        android:id="@+id/btnExit"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Keluar" />
+</LinearLayout>

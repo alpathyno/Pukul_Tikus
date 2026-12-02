@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainMenuFragment">
+
+    <fragment
+        android:id="@+id/mainMenuFragment"
+        android:name="com.example.pukul_tikus.ui.menu.MainMenuFragment"
+        android:label="MainMenuFragment"
+        tools:layout="@layout/fragment_main_menu">
+        <action
+            android:id="@+id/action_mainMenu_to_modeSelect"
+            app:destination="@id/modeSelectFragment" />
+        <action
+            android:id="@+id/action_mainMenu_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.pukul_tikus.ui.settings.SettingsFragment"
+        android:label="SettingsFragment"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/modeSelectFragment"
+        android:name="com.example.pukul_tikus.ui.mode.ModeSelectFragment"
+        android:label="ModeSelectFragment"
+        tools:layout="@layout/fragment_mode_select">
+        <action
+            android:id="@+id/action_modeSelect_to_levelSelect"
+            app:destination="@id/levelSelectFragment" />
+        <action
+            android:id="@+id/action_modeSelect_to_game"
+            app:destination="@id/gameFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/levelSelectFragment"
+        android:name="com.example.pukul_tikus.ui.level.LevelSelectFragment"
+        android:label="LevelSelectFragment"
+        tools:layout="@layout/fragment_level_select">
+        <action
+            android:id="@+id/action_levelSelect_to_game"
+            app:destination="@id/gameFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.example.pukul_tikus.ui.game.GameFragment"
+        android:label="GameFragment"
+        tools:layout="@layout/fragment_game">
+        <argument
+            android:name="levelNumber"
+            android:defaultValue="1"
+            app:argType="integer" />
+        <argument
+            android:name="isEndless"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+</navigation>

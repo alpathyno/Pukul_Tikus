@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="grass_dark">#2F4F2F</color>
+    <color name="soil_brown">#8B5A2B</color>
+    <color name="cream">#FFF3D6</color>
+    <color name="accent_orange">#F28C28</color>
+    <color name="gold">#FFD23F</color>
+    <color name="bomb_red">#D62828</color>
+    <color name="px_outline">#2B1B0E</color>
+    <color name="px_btn_light">#FFB45C</color>
+    <color name="px_btn_shade">#B5611A</color>
+    <color name="px_btn_pressed">#D97A1F</color>
+</resources>
