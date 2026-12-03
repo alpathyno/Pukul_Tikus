@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/pixel_panel"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:id="@+id/tvConfirmTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/press_start_2p"
+        android:textColor="@color/gold"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvConfirmMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="24dp"
+        android:fontFamily="@font/press_start_2p"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp"
+        android:textColor="@color/cream"
+        android:textSize="10sp" />
+
+    <com.example.pukul_tikus.ui.PixelButton
+        android:id="@+id/btnYes"
+        style="@style/PixelButton"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content" />
+
+    <com.example.pukul_tikus.ui.PixelButton
+        android:id="@+id/btnNo"
+        style="@style/PixelButton"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" />
+</LinearLayout>

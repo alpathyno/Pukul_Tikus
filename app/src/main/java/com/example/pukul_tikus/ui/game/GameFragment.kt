@@ -4,6 +4,10 @@ import android.os.Bundle
 import android.view.Gravity
 import android.animation.ObjectAnimator
 import android.graphics.Color
+import com.example.pukul_tikus.databinding.ItemIntroRowBinding
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import android.os.Handler
 import android.os.Looper
 import android.view.animation.OvershootInterpolator
@@ -23,6 +27,7 @@ import android.graphics.drawable.BitmapDrawable
 import android.widget.ImageView
 import androidx.activity.addCallback
 import androidx.appcompat.app.AlertDialog
+import com.example.pukul_tikus.ui.ConfirmDialog
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.pukul_tikus.R
@@ -47,12 +52,15 @@ class GameFragment : Fragment() {
     private lateinit var engine: GameEngine
 
     private val holeViews = mutableListOf<ImageView>()
+    private val rowScale = floatArrayOf(0.88f, 1.0f, 1.12f)      // baris belakang lebih kecil, depan lebih besar
+    private val rowOffsetDp = floatArrayOf(-6f, 6f, -6f)          // geser selang-seling antar baris
     private val cellViews = mutableListOf<FrameLayout>()
     private val popupViews = mutableListOf<TextView>()
     private val hitActive = BooleanArray(GameEngine.HOLE_COUNT)
     private val effectToken = IntArray(GameEngine.HOLE_COUNT)
     private val uiHandler = Handler(Looper.getMainLooper())
     private var resultDialog: AlertDialog? = null
+    private var introShowing = false
     private var userPaused = false
 
     private val listener = object : GameEngine.Listener {
@@ -144,6 +152,10 @@ class GameFragment : Fragment() {
         buildHoles()
         newGame()
 
+        binding.btnStart.setOnClickListener { startFromIntro() }
+        binding.btnIntroBack.setOnClickListener { findNavController().navigateUp() }
+        showIntro()
+
         binding.btnPause.setOnClickListener { showPause() }
         binding.btnResume.setOnClickListener { hidePause() }
         binding.btnRestart.setOnClickListener {
@@ -152,16 +164,20 @@ class GameFragment : Fragment() {
             newGame()
             engine.start()
         }
-        binding.btnQuit.setOnClickListener { findNavController().navigateUp() }
+        binding.btnQuit.setOnClickListener { confirmQuit() }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
-            if (userPaused) hidePause() else showPause()
+            when {
+                introShowing -> findNavController().navigateUp()
+                userPaused -> hidePause()
+                else -> showPause()
+            }
         }
     }
 
     override fun onResume() {
         super.onResume()
-        if (!userPaused) engine.start()
+        if (!userPaused && !introShowing) engine.start()
     }
 
     override fun onPause() {
@@ -192,8 +208,16 @@ class GameFragment : Fragment() {
             clearEffect(it)
             resetHole(it)
         }
-        if (isEndless) {
-            binding.tvTime.text = "🏆 ${progress.getEndlessBest()}"
+        binding.tvScore.text = "Skor: 0"
+        PixelUi.setHearts(
+            requireContext(),
+            listOf(binding.ivHeart1, binding.ivHeart2, binding.ivHeart3),
+            GameEngine.START_LIVES
+        )
+        binding.tvTime.text = if (isEndless) {
+            "🏆 ${progress.getEndlessBest()}"
+        } else {
+            "⏱ ${level.durationSec}"
         }
     }
 
@@ -202,7 +226,7 @@ class GameFragment : Fragment() {
         requireArguments().putInt("levelNumber", next.number)
         binding.tvLevel.text = "LEVEL ${level.number}\nTarget ${level.targetScore}"
         newGame()
-        engine.start()
+        showIntro()
     }
 
     private fun buildHoles() {
@@ -210,6 +234,9 @@ class GameFragment : Fragment() {
         for (i in 0 until GameEngine.HOLE_COUNT) {
             val cell = FrameLayout(requireContext()).apply {
                 clipChildren = false
+                scaleX = rowScale[i / 3]
+                scaleY = rowScale[i / 3]
+                translationX = rowOffsetDp[i / 3] * resources.displayMetrics.density
                 layoutParams = GridLayout.LayoutParams(
                     GridLayout.spec(i / 3, 1f),
                     GridLayout.spec(i % 3, 1f)
@@ -424,6 +451,10 @@ class GameFragment : Fragment() {
 
         resultDialog = dialog
         dialog.show()
+
+        dialog.window?.let { w ->
+            WindowInsetsControllerCompat(w, w.decorView).hide(WindowInsetsCompat.Type.systemBars())
+        }
     }
 
     private fun showPause() {
@@ -436,6 +467,80 @@ class GameFragment : Fragment() {
     private fun hidePause() {
         userPaused = false
         binding.pauseOverlay.visibility = View.GONE
+        engine.start()
+    }
+
+    private fun confirmQuit() {
+        ConfirmDialog.show(
+            context = requireContext(),
+            inflater = layoutInflater,
+            title = "KELUAR?",
+            message = if (isEndless) {
+                "Skor kali ini\ntidak akan tersimpan."
+            } else {
+                "Progres level ini\nakan hilang."
+            },
+            yesText = "Ya, keluar",
+            noText = "Tidak"
+        ) {
+            findNavController().navigateUp()
+        }
+    }
+
+    private fun showIntro() {
+        introShowing = true
+        binding.introItems.removeAllViews()
+
+        if (isEndless) {
+            binding.tvIntroTitle.text = "ENDLESS MODE"
+            binding.tvIntroGoal.text =
+                "Tanpa waktu dan target.\nBertahan selama mungkin!\nRekor: ${progress.getEndlessBest()}"
+            addIntroRow(R.drawable.hole_mole, "Tikus biasa: +${GameEngine.NORMAL_POINTS} poin")
+            addIntroRow(R.drawable.hole_golden, "Tikus emas: +${GameEngine.GOLDEN_POINTS} poin")
+            addIntroRow(R.drawable.hole_bomb, "Bom: -1 nyawa. Jangan dipukul!")
+            binding.tvIntroNote.text =
+                "Tikus makin cepat seiring skor naik.\nGame berakhir saat nyawa habis."
+        } else {
+            binding.tvIntroTitle.text = "LEVEL ${level.number}"
+            binding.tvIntroGoal.text =
+                "Capai ${level.targetScore} poin\ndalam ${level.durationSec} detik!"
+            addIntroRow(R.drawable.hole_mole, "Tikus biasa: +${GameEngine.NORMAL_POINTS} poin")
+            if (level.goldenChance > 0f) {
+                addIntroRow(R.drawable.hole_golden, "Tikus emas: +${GameEngine.GOLDEN_POINTS} poin")
+            }
+            if (level.bombChance > 0f) {
+                addIntroRow(R.drawable.hole_bomb, "Bom: -1 nyawa. Jangan dipukul!")
+            }
+            binding.tvIntroNote.text = levelNote()
+        }
+        binding.introOverlay.visibility = View.VISIBLE
+    }
+
+    private fun addIntroRow(iconRes: Int, text: String) {
+        val row = ItemIntroRowBinding.inflate(layoutInflater, binding.introItems, false)
+        row.ivIntroIcon.setImageDrawable(PixelUi.drawable(requireContext(), iconRes))
+        row.tvIntroText.text = text
+        binding.introItems.addView(row.root)
+    }
+
+    // catatan khusus level, dibuat otomatis dengan membandingkan level sebelumnya
+    private fun levelNote(): String {
+        val prev = LevelRepository.levels.firstOrNull { it.number == level.number - 1 }
+        val notes = mutableListOf<String>()
+        if (prev == null) {
+            notes += "Level pengenalan, santai dulu!"
+        } else {
+            if (prev.bombChance == 0f && level.bombChance > 0f) notes += "BARU: bom mulai muncul!"
+            if (prev.goldenChance == 0f && level.goldenChance > 0f) notes += "BARU: tikus emas mulai muncul!"
+            if (level.moleUpTimeMs < prev.moleUpTimeMs) notes += "Tikus lebih cepat dari level sebelumnya."
+        }
+        notes += "Kamu punya ${GameEngine.START_LIVES} nyawa. Bintang = sisa nyawa."
+        return notes.joinToString("\n")
+    }
+
+    private fun startFromIntro() {
+        introShowing = false
+        binding.introOverlay.visibility = View.GONE
         engine.start()
     }
 }

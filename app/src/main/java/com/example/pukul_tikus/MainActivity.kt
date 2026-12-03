@@ -1,26 +1,40 @@
 package com.example.pukul_tikus
 
+import android.os.Build
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import com.example.pukul_tikus.game.SoundPlayer
-import androidx.appcompat.app.AppCompatActivity
+import android.view.WindowManager
 import android.widget.ImageView
-import androidx.navigation.fragment.NavHostFragment
-import androidx.core.view.ViewCompat
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.navigation.fragment.NavHostFragment
+import com.example.pukul_tikus.game.SoundPlayer
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setupFullScreen()
         setContentView(R.layout.activity_main)
         SoundPlayer.init(this)
+
         val bg = findViewById<ImageView>(R.id.bgImage)
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navHost.navController.addOnDestinationChangedListener { _, destination, _ ->
-            bg.setImageResource(
-                if (destination.id == R.id.mainMenuFragment) R.drawable.bg_menu else R.drawable.bg_field
-            )
+            val bgRes = when (destination.id) {
+                R.id.mainMenuFragment -> R.drawable.bg_menu
+                R.id.gameFragment -> R.drawable.bg_game
+                else -> R.drawable.bg_field
+            }
+            bg.setImageResource(bgRes)
         }
+    }
+
+    // bar bbisa muncul lagi setelah dialog, geseran, atau kembali dari aplikasi lain
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
     }
 
     override fun onResume() {
@@ -36,5 +50,25 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         if (isFinishing) SoundPlayer.release()
+    }
+
+    private fun setupFullScreen() {
+        // isi layar sampai ke tepi, di bawah bar sistem
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        // izinkan tampilan menutupi area lubang kamera (notch) di bagian atas
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = lp
+        }
+    }
+
+    private fun hideSystemBars() {
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.systemBars())
     }
 }

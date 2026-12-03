@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
+import com.example.pukul_tikus.ui.ConfirmDialog
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import androidx.fragment.app.Fragment
@@ -33,13 +35,29 @@ class MainMenuFragment : Fragment() {
         binding.btnSettings.setOnClickListener {
             findNavController().navigate(R.id.action_mainMenu_to_settings)
         }
-        binding.btnExit.setOnClickListener {
-            requireActivity().finish()
+        binding.btnExit.setOnClickListener { confirmExit() }
+
+        // tombol Back HP di Main Menu juga meminta konfirmasi
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
+            confirmExit()
         }
         binding.btnHowToPlay.setOnClickListener {
             findNavController().navigate(R.id.action_mainMenu_to_howToPlay)
         }
     }
+    private fun confirmExit() {
+        ConfirmDialog.show(
+            context = requireContext(),
+            inflater = layoutInflater,
+            title = "KELUAR?",
+            message = "Yakin mau keluar\ndari game?",
+            yesText = "Ya, keluar",
+            noText = "Tidak"
+        ) {
+            requireActivity().finish()
+        }
+    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()
