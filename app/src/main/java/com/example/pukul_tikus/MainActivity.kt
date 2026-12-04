@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.view.WindowManager
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
+import android.graphics.drawable.TransitionDrawable
+import com.example.pukul_tikus.ui.PixelUi
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -12,6 +14,8 @@ import androidx.navigation.fragment.NavHostFragment
 import com.example.pukul_tikus.game.SoundPlayer
 
 class MainActivity : AppCompatActivity() {
+
+    private var currentBg = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +31,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.gameFragment -> R.drawable.bg_game
                 else -> R.drawable.bg_field
             }
-            bg.setImageResource(bgRes)
+            changeBackground(bg, bgRes)
         }
     }
 
@@ -70,5 +74,21 @@ class MainActivity : AppCompatActivity() {
         controller.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         controller.hide(WindowInsetsCompat.Type.systemBars())
+    }
+
+    private fun changeBackground(bg: ImageView, resId: Int) {
+        if (resId == currentBg) return
+        if (currentBg == 0) {
+            bg.setImageDrawable(PixelUi.drawable(this, resId))
+        } else {
+            val from = PixelUi.drawable(this, currentBg)
+            val to = PixelUi.drawable(this, resId)
+            if (from != null && to != null) {
+                val transition = TransitionDrawable(arrayOf(from, to))
+                bg.setImageDrawable(transition)
+                transition.startTransition(300)
+            }
+        }
+        currentBg = resId
     }
 }

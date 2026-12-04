@@ -9,7 +9,7 @@ import com.example.pukul_tikus.data.SettingsRepository
 
 object SoundPlayer {
 
-    enum class Sfx { HIT, GOLDEN, BOMB, WIN, LOSE, CLICK }
+    enum class Sfx { HIT, GOLDEN, BOMB, WIN, LOSE, CLICK, TICK, GO, STAR }
 
     private var initialized = false
     private var soundPool: SoundPool? = null
@@ -39,6 +39,9 @@ object SoundPlayer {
         sounds[Sfx.BOMB] = pool.load(app, R.raw.sfx_bomb, 1)
         sounds[Sfx.WIN] = pool.load(app, R.raw.sfx_win, 1)
         sounds[Sfx.LOSE] = pool.load(app, R.raw.sfx_lose, 1)
+        sounds[Sfx.TICK] = pool.load(app, R.raw.sfx_tick, 1)
+        sounds[Sfx.GO] = pool.load(app, R.raw.sfx_go, 1)
+        sounds[Sfx.STAR] = pool.load(app, R.raw.sfx_ting, 1)
         soundPool = pool
 
         music = MediaPlayer.create(app, R.raw.bgm)?.apply {
@@ -47,11 +50,11 @@ object SoundPlayer {
         }
     }
 
-    fun play(sfx: Sfx) {
+    fun play(sfx: Sfx, rate: Float = 1f) {
         if (!initialized || !settings.sfxOn) return
         val id = sounds[sfx] ?: return
         val volume = if (sfx == Sfx.CLICK) 0.6f else 1f
-        soundPool?.play(id, volume, volume, 1, 0, 1f)
+        soundPool?.play(id, volume, volume, 1, 0, rate)
     }
 
     fun startMusic() {

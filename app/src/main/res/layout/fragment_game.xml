@@ -127,6 +127,29 @@
         android:alpha="0"
         android:background="@color/bomb_red" />
 
+    <FrameLayout
+        android:id="@+id/countdownOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#44000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/press_start_2p"
+            android:shadowColor="@color/px_outline"
+            android:shadowDx="6"
+            android:shadowDy="6"
+            android:shadowRadius="1"
+            android:textColor="@color/gold"
+            android:textSize="72sp" />
+    </FrameLayout>
+
     <LinearLayout
         android:id="@+id/pauseOverlay"
         android:layout_width="match_parent"

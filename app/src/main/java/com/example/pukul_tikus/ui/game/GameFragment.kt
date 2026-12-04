@@ -7,6 +7,7 @@ import android.graphics.Color
 import com.example.pukul_tikus.databinding.ItemIntroRowBinding
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import android.animation.ValueAnimator
 import androidx.core.view.WindowInsetsControllerCompat
 import android.os.Handler
 import android.os.Looper
@@ -61,6 +62,24 @@ class GameFragment : Fragment() {
     private val uiHandler = Handler(Looper.getMainLooper())
     private var resultDialog: AlertDialog? = null
     private var introShowing = false
+    private var countingDown = false
+    private var countdownIndex = 0
+    private val countdownLabels = listOf("3", "2", "1", "GO!")
+
+    private val countdownStep = object : Runnable {
+        override fun run() {
+            if (_binding == null || !countingDown) return
+            if (countdownIndex < countdownLabels.size) {
+                val isGo = countdownIndex == countdownLabels.lastIndex
+                showCountdownLabel(countdownLabels[countdownIndex], isGo)
+                SoundPlayer.play(if (isGo) SoundPlayer.Sfx.GO else SoundPlayer.Sfx.TICK)
+                countdownIndex++
+                uiHandler.postDelayed(this, if (isGo) 500L else 800L)
+            } else {
+                finishCountdown()
+            }
+        }
+    }
     private var userPaused = false
 
     private val listener = object : GameEngine.Listener {
@@ -162,13 +181,17 @@ class GameFragment : Fragment() {
             userPaused = false
             binding.pauseOverlay.visibility = View.GONE
             newGame()
-            engine.start()
+            startCountdown()
         }
         binding.btnQuit.setOnClickListener { confirmQuit() }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
             when {
                 introShowing -> findNavController().navigateUp()
+                countingDown -> {
+                    cancelCountdown()
+                    showPause()
+                }
                 userPaused -> hidePause()
                 else -> showPause()
             }
@@ -177,10 +200,14 @@ class GameFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        if (!userPaused && !introShowing) engine.start()
+        if (!userPaused && !introShowing && !countingDown) engine.start()
     }
 
     override fun onPause() {
+        if (countingDown) {
+            cancelCountdown()
+            showPause()
+        }
         engine.pause()
         super.onPause()
     }
@@ -188,6 +215,7 @@ class GameFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         uiHandler.removeCallbacksAndMessages(null)
+        countingDown = false
         resultDialog?.dismiss()
         resultDialog = null
         holeViews.clear()
@@ -394,7 +422,8 @@ class GameFragment : Fragment() {
         }
         showResultDialog(
             title = title,
-            scoreText = "Skor: $score / ${level.targetScore}",
+            score = score,
+            scoreText = { n -> "Skor: $n / ${level.targetScore}" },
             stars = stars,
             nextLevel = if (win) nextLevel else null
         )
@@ -402,27 +431,25 @@ class GameFragment : Fragment() {
 
     private fun showEndlessResult(score: Int, newRecord: Boolean) {
         val best = if (newRecord) "REKOR BARU!" else "Terbaik: ${progress.getEndlessBest()}"
-        showResultDialog("GAME OVER", "Skor: $score\n$best", null)
+        showResultDialog("GAME OVER", score, { n -> "Skor: $n\n$best" }, null)
     }
 
     private fun showResultDialog(
         title: String,
-        scoreText: String,
+        score: Int,
+        scoreText: (Int) -> String,
         stars: Int?,
         nextLevel: Level? = null
     ) {
         val dialogBinding = DialogResultBinding.inflate(layoutInflater)
         dialogBinding.tvResultTitle.text = title
-        dialogBinding.tvResultScore.text = scoreText
+        dialogBinding.tvResultScore.text = scoreText(0)
 
+        val starViews = listOf(dialogBinding.ivStar1, dialogBinding.ivStar2, dialogBinding.ivStar3)
         if (stars == null) {
             dialogBinding.starsRow.visibility = View.GONE
         } else {
-            PixelUi.setStars(
-                requireContext(),
-                listOf(dialogBinding.ivStar1, dialogBinding.ivStar2, dialogBinding.ivStar3),
-                stars
-            )
+            starViews.forEach { it.visibility = View.INVISIBLE }   // muncul satu per satu nanti
         }
         dialogBinding.btnExit.text = if (isEndless) "Keluar" else "Pilih Level"
 
@@ -442,7 +469,7 @@ class GameFragment : Fragment() {
         dialogBinding.btnRetry.setOnClickListener {
             dialog.dismiss()
             newGame()
-            engine.start()
+            startCountdown()
         }
         dialogBinding.btnExit.setOnClickListener {
             dialog.dismiss()
@@ -451,9 +478,54 @@ class GameFragment : Fragment() {
 
         resultDialog = dialog
         dialog.show()
-
         dialog.window?.let { w ->
             WindowInsetsControllerCompat(w, w.decorView).hide(WindowInsetsCompat.Type.systemBars())
+        }
+
+        playResultAnimation(dialog, dialogBinding, score, scoreText, stars, starViews)
+    }
+
+    private fun playResultAnimation(
+        dialog: AlertDialog,
+        b: DialogResultBinding,
+        score: Int,
+        scoreText: (Int) -> String,
+        stars: Int?,
+        starViews: List<ImageView>
+    ) {
+        val handler = Handler(Looper.getMainLooper())
+
+        // skor berhitung naik, makin besar skornya makin lama (500 - 1200 ms)
+        val counter = ValueAnimator.ofInt(0, score).apply {
+            duration = if (score == 0) 0L else (score * 4L).coerceIn(500L, 1200L)
+            addUpdateListener { b.tvResultScore.text = scoreText(it.animatedValue as Int) }
+        }
+
+        // kalau dialog ditutup di tengah animasi, hentikan semuanya
+        dialog.setOnDismissListener {
+            counter.cancel()
+            handler.removeCallbacksAndMessages(null)
+        }
+        counter.start()
+
+        if (stars == null) return
+
+        val pitches = floatArrayOf(1.0f, 1.26f, 1.5f)    // C - E - G, nada naik tiap bintang
+        val startDelay = counter.duration + 250L
+        starViews.forEachIndexed { i, view ->
+            handler.postDelayed({
+                val earned = i < stars
+                val res = if (earned) R.drawable.star_full else R.drawable.star_empty
+                view.setImageDrawable(PixelUi.drawable(requireContext(), res))
+                view.scaleX = 0f
+                view.scaleY = 0f
+                view.visibility = View.VISIBLE
+                view.animate().scaleX(1f).scaleY(1f)
+                    .setDuration(260)
+                    .setInterpolator(OvershootInterpolator(3f))
+                    .start()
+                if (earned) SoundPlayer.play(SoundPlayer.Sfx.STAR, pitches[i])
+            }, startDelay + i * 380L)
         }
     }
 
@@ -541,6 +613,42 @@ class GameFragment : Fragment() {
     private fun startFromIntro() {
         introShowing = false
         binding.introOverlay.visibility = View.GONE
+        startCountdown()
+    }
+
+    private fun startCountdown() {
+        countingDown = true
+        countdownIndex = 0
+        binding.countdownOverlay.visibility = View.VISIBLE
+        uiHandler.removeCallbacks(countdownStep)
+        uiHandler.post(countdownStep)
+    }
+
+    private fun showCountdownLabel(text: String, isGo: Boolean) {
+        val tv = binding.tvCountdown
+        tv.text = text
+        tv.setTextColor(
+            ContextCompat.getColor(requireContext(), if (isGo) R.color.accent_orange else R.color.gold)
+        )
+        tv.animate().cancel()
+        tv.scaleX = 1.8f
+        tv.scaleY = 1.8f
+        tv.alpha = 0f
+        tv.animate().scaleX(1f).scaleY(1f).alpha(1f)
+            .setDuration(250)
+            .setInterpolator(OvershootInterpolator())
+            .start()
+    }
+
+    private fun finishCountdown() {
+        countingDown = false
+        binding.countdownOverlay.visibility = View.GONE
         engine.start()
+    }
+
+    private fun cancelCountdown() {
+        countingDown = false
+        uiHandler.removeCallbacks(countdownStep)
+        binding.countdownOverlay.visibility = View.GONE
     }
 }

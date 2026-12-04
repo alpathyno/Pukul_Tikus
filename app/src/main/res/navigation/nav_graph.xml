@@ -12,26 +12,26 @@
         tools:layout="@layout/fragment_main_menu">
         <action
             android:id="@+id/action_mainMenu_to_modeSelect"
-            app:destination="@id/modeSelectFragment" />
+            app:destination="@id/modeSelectFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
             android:id="@+id/action_mainMenu_to_settings"
-            app:destination="@id/settingsFragment" />
+            app:destination="@id/settingsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
             android:id="@+id/action_mainMenu_to_howToPlay"
-            app:destination="@id/howToPlayFragment" />
+            app:destination="@id/howToPlayFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-
-    <fragment
-        android:id="@+id/howToPlayFragment"
-        android:name="com.example.pukul_tikus.ui.howto.HowToPlayFragment"
-        android:label="HowToPlayFragment"
-        tools:layout="@layout/fragment_how_to_play" />
-
-    <fragment
-        android:id="@+id/settingsFragment"
-        android:name="com.example.pukul_tikus.ui.settings.SettingsFragment"
-        android:label="SettingsFragment"
-        tools:layout="@layout/fragment_settings" />
 
     <fragment
         android:id="@+id/modeSelectFragment"
@@ -40,10 +40,18 @@
         tools:layout="@layout/fragment_mode_select">
         <action
             android:id="@+id/action_modeSelect_to_levelSelect"
-            app:destination="@id/levelSelectFragment" />
+            app:destination="@id/levelSelectFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
             android:id="@+id/action_modeSelect_to_game"
-            app:destination="@id/gameFragment" />
+            app:destination="@id/gameFragment"
+            app:enterAnim="@anim/zoom_in_fade"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/fade_out" />
     </fragment>
 
     <fragment
@@ -53,7 +61,11 @@
         tools:layout="@layout/fragment_level_select">
         <action
             android:id="@+id/action_levelSelect_to_game"
-            app:destination="@id/gameFragment" />
+            app:destination="@id/gameFragment"
+            app:enterAnim="@anim/zoom_in_fade"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/fade_out" />
     </fragment>
 
     <fragment
@@ -70,4 +82,16 @@
             android:defaultValue="false"
             app:argType="boolean" />
     </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.pukul_tikus.ui.settings.SettingsFragment"
+        android:label="SettingsFragment"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/howToPlayFragment"
+        android:name="com.example.pukul_tikus.ui.howto.HowToPlayFragment"
+        android:label="HowToPlayFragment"
+        tools:layout="@layout/fragment_how_to_play" />
 </navigation>
