@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.WindowManager
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
+import android.view.View
 import android.graphics.drawable.TransitionDrawable
 import com.example.pukul_tikus.ui.PixelUi
 import androidx.core.view.WindowCompat
@@ -24,6 +25,7 @@ class MainActivity : AppCompatActivity() {
         SoundPlayer.init(this)
 
         val bg = findViewById<ImageView>(R.id.bgImage)
+        val sky = findViewById<View>(R.id.skyEffects)
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navHost.navController.addOnDestinationChangedListener { _, destination, _ ->
             val bgRes = when (destination.id) {
@@ -32,6 +34,7 @@ class MainActivity : AppCompatActivity() {
                 else -> R.drawable.bg_field
             }
             changeBackground(bg, bgRes)
+            setSkyVisible(sky, destination.id == R.id.mainMenuFragment)
         }
     }
 
@@ -90,5 +93,17 @@ class MainActivity : AppCompatActivity() {
             }
         }
         currentBg = resId
+    }
+
+    private fun setSkyVisible(sky: View, visible: Boolean) {
+        sky.animate().cancel()
+        if (visible) {
+            sky.visibility = View.VISIBLE
+            sky.animate().alpha(1f).setDuration(300).start()
+        } else if (sky.visibility == View.VISIBLE) {
+            sky.animate().alpha(0f).setDuration(300)
+                .withEndAction { sky.visibility = View.GONE }
+                .start()
+        }
     }
 }

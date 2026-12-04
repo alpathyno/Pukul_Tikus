@@ -90,6 +90,8 @@ class GameEngine private constructor(
         }
     }
 
+    fun isRunning(): Boolean = running
+
     fun start() {
         if (running || finished) return
         running = true

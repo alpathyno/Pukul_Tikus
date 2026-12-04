@@ -8,6 +8,9 @@ import com.example.pukul_tikus.databinding.ItemIntroRowBinding
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import android.animation.ValueAnimator
+import android.view.animation.AccelerateInterpolator
+import android.view.animation.LinearInterpolator
+import androidx.core.view.doOnLayout
 import androidx.core.view.WindowInsetsControllerCompat
 import android.os.Handler
 import android.os.Looper
@@ -53,6 +56,15 @@ class GameFragment : Fragment() {
     private lateinit var engine: GameEngine
 
     private val holeViews = mutableListOf<ImageView>()
+    private val hammerViews = mutableListOf<ImageView>()
+
+    // geometri palu, mengikuti gambar hammer.png (jangan diubah kalau sprite-nya tidak diganti)
+    private val HAMMER_SIZE = 1.1f          // ukuran palu dibanding lebar lubang
+    private val HAMMER_GRIP_X = 0.86f      // titik pegangan (poros ayunan) pada gambar
+    private val HAMMER_GRIP_Y = 0.17f
+    private val HAMMER_HEAD_X = 0.33f      // titik tengah kepala palu pada gambar
+    private val HAMMER_HEAD_Y = 0.70f
+    private val HAMMER_RAISED_DEG = 70f    // sudut awal saat palu terangkat
     private val rowScale = floatArrayOf(0.88f, 1.0f, 1.12f)      // baris belakang lebih kecil, depan lebih besar
     private val rowOffsetDp = floatArrayOf(-6f, 6f, -6f)          // geser selang-seling antar baris
     private val cellViews = mutableListOf<FrameLayout>()
@@ -219,6 +231,7 @@ class GameFragment : Fragment() {
         resultDialog?.dismiss()
         resultDialog = null
         holeViews.clear()
+        hammerViews.clear()
         cellViews.clear()
         popupViews.clear()
         _binding = null
@@ -273,7 +286,7 @@ class GameFragment : Fragment() {
                     height = 0
                     setMargins(4, 4, 4, 4)
                 }
-                setOnClickListener { engine.onHoleTapped(i) }
+                setOnClickListener { onHoleClicked(i) }
             }
             val image = ImageView(requireContext()).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
@@ -281,6 +294,12 @@ class GameFragment : Fragment() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
+            }
+            val hammer = ImageView(requireContext()).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                layoutParams = FrameLayout.LayoutParams(1, 1)   // ukuran sebenarnya diatur setelah layout
+                setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.hammer))
+                visibility = View.INVISIBLE
             }
             val popup = TextView(requireContext()).apply {
                 layoutParams = FrameLayout.LayoutParams(
@@ -292,14 +311,78 @@ class GameFragment : Fragment() {
                 alpha = 0f
             }
             cell.addView(image)
-            cell.addView(popup)
+            cell.addView(hammer)     // di atas gambar lubang
+            cell.addView(popup)      // teks "+10" tetap paling atas
             binding.gridHoles.addView(cell)
+
+            cell.doOnLayout {
+                val hs = (it.width * HAMMER_SIZE).toInt()
+                hammer.layoutParams = FrameLayout.LayoutParams(hs, hs)
+            }
 
             holeViews.add(image)
             cellViews.add(cell)
             popupViews.add(popup)
+            hammerViews.add(hammer)
             resetHole(i)
         }
+    }
+
+    private fun onHoleClicked(i: Int) {
+        if (!engine.isRunning()) return
+        swingHammer(i)
+        engine.onHoleTapped(i)
+    }
+
+    private fun swingHammer(i: Int) {
+        val cell = cellViews[i]
+        val hammer = hammerViews[i]
+        val hs = hammer.width.toFloat()
+        if (hs < 2f) return
+
+        // posisi poros (pegangan) dihitung supaya kepala palu mendarat di kepala tikus
+        val gripX = HAMMER_GRIP_X * hs
+        val gripY = HAMMER_GRIP_Y * hs
+        val headDx = (HAMMER_HEAD_X - HAMMER_GRIP_X) * hs
+        val headDy = (HAMMER_HEAD_Y - HAMMER_GRIP_Y) * hs
+        val targetX = cell.width / 2f
+        val targetY = cell.height / 2f - 0.1f * cell.width
+
+        hammer.animate().cancel()
+        hammer.pivotX = gripX
+        hammer.pivotY = gripY
+        hammer.translationX = targetX - headDx - gripX
+        hammer.translationY = targetY - headDy - gripY
+        hammer.rotation = HAMMER_RAISED_DEG
+        hammer.alpha = 1f
+        hammer.visibility = View.VISIBLE
+        cell.translationZ = 20f     // angkat di atas lubang tetangga selama mengayun
+
+        hammer.animate()
+            .setStartDelay(0)
+            .rotation(0f)
+            .setDuration(70)
+            .setInterpolator(AccelerateInterpolator())
+            .withEndAction {
+                // hantaman: memantul sedikit, lalu memudar
+                hammer.animate()
+                    .rotation(-8f)
+                    .setDuration(40)
+                    .setInterpolator(LinearInterpolator())
+                    .withEndAction {
+                        hammer.animate()
+                            .setStartDelay(50)
+                            .alpha(0f)
+                            .setDuration(120)
+                            .withEndAction {
+                                hammer.visibility = View.INVISIBLE
+                                cell.translationZ = if (hitActive[i]) 10f else 0f
+                            }
+                            .start()
+                    }
+                    .start()
+            }
+            .start()
     }
 
     private fun resetHole(index: Int) = setSprite(index, R.drawable.hole_empty)
