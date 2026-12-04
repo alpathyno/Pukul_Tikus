@@ -35,6 +35,9 @@ class MainActivity : AppCompatActivity() {
             }
             changeBackground(bg, bgRes)
             setSkyVisible(sky, destination.id == R.id.mainMenuFragment)
+            SoundPlayer.setTrack(
+                if (destination.id == R.id.gameFragment) SoundPlayer.Track.GAME else SoundPlayer.Track.MENU
+            )
         }
     }
 
