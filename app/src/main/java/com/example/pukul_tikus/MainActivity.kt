@@ -29,16 +29,14 @@ class MainActivity : AppCompatActivity() {
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navHost.navController.addOnDestinationChangedListener { _, destination, _ ->
             val bgRes = when (destination.id) {
-                R.id.mainMenuFragment, R.id.modeSelectFragment -> R.drawable.bg_menu
+                R.id.splashFragment, R.id.mainMenuFragment, R.id.modeSelectFragment,
+                R.id.settingsFragment, R.id.howToPlayFragment -> R.drawable.bg_menu
                 R.id.levelSelectFragment -> R.drawable.bg_map
                 R.id.gameFragment -> R.drawable.bg_game
                 else -> R.drawable.bg_field
             }
             changeBackground(bg, bgRes)
-            setSkyVisible(
-                sky,
-                destination.id == R.id.mainMenuFragment || destination.id == R.id.modeSelectFragment
-            )
+            setSkyVisible(sky, bgRes == R.drawable.bg_menu)
             SoundPlayer.setTrack(
                 if (destination.id == R.id.gameFragment) SoundPlayer.Track.GAME else SoundPlayer.Track.MENU
             )

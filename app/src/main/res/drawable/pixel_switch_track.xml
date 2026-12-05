@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- aktif: hijau -->
+    <item android:state_checked="true">
+        <layer-list>
+            <item
+                android:width="60dp"
+                android:height="32dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/px_outline" />
+                </shape>
+            </item>
+            <item
+                android:bottom="3dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#588C40" />
+                </shape>
+            </item>
+            <item
+                android:height="4dp"
+                android:gravity="top"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#78B454" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- mati: cokelat gelap -->
+    <item>
+        <layer-list>
+            <item
+                android:width="60dp"
+                android:height="32dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/px_outline" />
+                </shape>
+            </item>
+            <item
+                android:bottom="3dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#5E3A1A" />
+                </shape>
+            </item>
+            <item
+                android:height="4dp"
+                android:gravity="top"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#462A14" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Pukul_Tikus</string>
+    <string name="credit_made_by">DIBUAT OLEH</string>
+    <string name="credit_group">KELOMPOK 4</string>
+    <string name="credit_members">Fathy | Alif | Hera | Mutia | Nabila R. | Marsya | Zalfa</string>
+    <string name="credit_footer">© Kelompok 4</string>
 </resources>
