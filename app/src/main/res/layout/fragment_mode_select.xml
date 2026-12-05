@@ -3,37 +3,128 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="32dp">
+    android:padding="24dp">
 
     <TextView
+        android:id="@+id/tvModeTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="48dp"
+        android:layout_marginBottom="28dp"
+        android:background="@drawable/pixel_panel"
+        android:paddingStart="24dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp"
         android:text="PILIH MODE"
         android:textColor="@color/gold"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:textSize="16sp" />
 
-    <com.example.pukul_tikus.ui.PixelButton style="@style/PixelButton"
-        android:id="@+id/btnLevelMode"
-        android:layout_width="220dp"
+    <LinearLayout
+        android:id="@+id/cardLevel"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Mode Level" />
+        android:background="@drawable/pixel_panel"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
 
-    <com.example.pukul_tikus.ui.PixelButton style="@style/PixelButton"
-        android:id="@+id/btnEndlessMode"
-        android:layout_width="220dp"
+        <ImageView
+            android:id="@+id/ivLevelIcon"
+            android:layout_width="76dp"
+            android:layout_height="76dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MODE LEVEL"
+                android:textColor="@color/gold"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Selesaikan level satu per satu dan kumpulkan bintang."
+                android:textColor="@color/cream"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvLevelInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/accent_orange"
+                android:textSize="9sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/cardEndless"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Mode Endless" />
+        android:background="@drawable/pixel_panel"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
 
-    <com.example.pukul_tikus.ui.PixelButton style="@style/PixelButton"
+        <ImageView
+            android:id="@+id/ivEndlessIcon"
+            android:layout_width="76dp"
+            android:layout_height="76dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MODE ENDLESS"
+                android:textColor="@color/gold"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Tanpa waktu dan target. Bertahan selama mungkin!"
+                android:textColor="@color/cream"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvEndlessInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/accent_orange"
+                android:textSize="9sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.example.pukul_tikus.ui.PixelButton
         android:id="@+id/btnBack"
+        style="@style/PixelButton"
         android:layout_width="220dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:text="Kembali" />
 </LinearLayout>

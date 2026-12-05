@@ -3,30 +3,44 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="16dp">
 
     <TextView
-        android:layout_width="match_parent"
+        android:id="@+id/tvLevelTitle"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/pixel_panel"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="14dp"
         android:text="PILIH LEVEL"
         android:textColor="@color/gold"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:textSize="16sp" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvLevels"
+    <ScrollView
+        android:id="@+id/scrollMap"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
-    <com.example.pukul_tikus.ui.PixelButton style="@style/PixelButton"
+        <com.example.pukul_tikus.ui.level.LevelMapView
+            android:id="@+id/levelMap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </ScrollView>
+
+    <com.example.pukul_tikus.ui.PixelButton
         android:id="@+id/btnBack"
-        android:layout_width="match_parent"
+        style="@style/PixelButton"
+        android:layout_width="220dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_gravity="center_horizontal"
         android:text="Kembali" />
 </LinearLayout>

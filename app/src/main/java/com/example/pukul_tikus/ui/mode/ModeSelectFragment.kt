@@ -4,12 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.pukul_tikus.R
+import com.example.pukul_tikus.data.LevelRepository
+import com.example.pukul_tikus.data.ProgressRepository
 import com.example.pukul_tikus.databinding.FragmentModeSelectBinding
+import com.example.pukul_tikus.ui.PixelUi
+import com.example.pukul_tikus.ui.setPixelClickListener
 
 class ModeSelectFragment : Fragment() {
 
@@ -28,18 +31,47 @@ class ModeSelectFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.btnLevelMode.setOnClickListener {
+        val progress = ProgressRepository(requireContext())
+        val levels = LevelRepository.levels
+        val totalStars = levels.sumOf { progress.getStars(it.number) }
+        val maxStars = levels.size * 3
+        val best = progress.getEndlessBest()
+
+        binding.tvLevelInfo.text = "Bintang: $totalStars/$maxStars"
+        binding.tvEndlessInfo.text = if (best > 0) "Rekor: $best" else "Belum ada rekor"
+        binding.ivLevelIcon.setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.hole_mole))
+        binding.ivEndlessIcon.setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.hole_golden))
+
+        binding.cardLevel.setPixelClickListener {
             findNavController().navigate(R.id.action_modeSelect_to_levelSelect)
         }
-        binding.btnEndlessMode.setOnClickListener {
+        binding.cardEndless.setPixelClickListener {
             findNavController().navigate(
                 R.id.action_modeSelect_to_game,
                 bundleOf("isEndless" to true)
             )
         }
-        binding.btnBack.setOnClickListener {
-            findNavController().navigateUp()
+        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+
+        playEntrance()
+    }
+
+    private fun playEntrance() {
+        val d = resources.displayMetrics.density
+        binding.tvModeTitle.apply {
+            alpha = 0f
+            translationY = -24 * d
+            animate().alpha(1f).translationY(0f).setDuration(350).start()
         }
+        listOf(binding.cardLevel, binding.cardEndless, binding.btnBack)
+            .forEachIndexed { i, v ->
+                v.alpha = 0f
+                v.translationY = 40 * d
+                v.animate().alpha(1f).translationY(0f)
+                    .setStartDelay(150L + i * 100L)
+                    .setDuration(350)
+                    .start()
+            }
     }
 
     override fun onDestroyView() {

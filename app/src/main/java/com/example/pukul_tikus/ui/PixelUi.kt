@@ -6,6 +6,10 @@ import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.example.pukul_tikus.R
+import android.annotation.SuppressLint
+import android.view.MotionEvent
+import android.view.View
+import com.example.pukul_tikus.game.SoundPlayer
 
 object PixelUi {
 
@@ -28,5 +32,23 @@ object PixelUi {
             val res = if (i < lives) R.drawable.heart_full else R.drawable.heart_empty
             view.setImageDrawable(drawable(context, res))
         }
+    }
+}
+
+// klik bergaya game: menyusut sedikit saat ditekan + bunyi klik
+@SuppressLint("ClickableViewAccessibility")
+fun View.setPixelClickListener(onClick: () -> Unit) {
+    setOnTouchListener { v, event ->
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN ->
+                v.animate().setStartDelay(0).scaleX(0.96f).scaleY(0.96f).setDuration(80).start()
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                v.animate().setStartDelay(0).scaleX(1f).scaleY(1f).setDuration(120).start()
+        }
+        false
+    }
+    setOnClickListener {
+        SoundPlayer.play(SoundPlayer.Sfx.CLICK)
+        onClick()
     }
 }
