@@ -37,8 +37,9 @@ class ModeSelectFragment : Fragment() {
         val maxStars = levels.size * 3
         val best = progress.getEndlessBest()
 
-        binding.tvLevelInfo.text = "Bintang: $totalStars/$maxStars"
-        binding.tvEndlessInfo.text = if (best > 0) "Rekor: $best" else "Belum ada rekor"
+        binding.tvLevelInfo.text = getString(R.string.mode_stars_info, totalStars, maxStars)
+        binding.tvEndlessInfo.text =
+            if (best > 0) getString(R.string.mode_best_info, best) else getString(R.string.mode_no_record)
         binding.ivLevelIcon.setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.hole_mole))
         binding.ivEndlessIcon.setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.hole_golden))
 

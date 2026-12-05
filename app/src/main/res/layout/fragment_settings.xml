@@ -1,206 +1,264 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp">
-
-    <TextView
-        android:id="@+id/tvSettingsTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="28dp"
-        android:background="@drawable/pixel_panel"
-        android:paddingStart="24dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="24dp"
-        android:paddingBottom="16dp"
-        android:text="PENGATURAN"
-        android:textColor="@color/gold"
-        android:textSize="16sp" />
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
 
     <LinearLayout
-        android:id="@+id/cardSettings"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/pixel_panel"
+        android:layout_height="match_parent"
+        android:gravity="center"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="24dp">
 
-        <!-- MUSIK -->
+        <TextView
+            android:id="@+id/tvSettingsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/pixel_panel"
+            android:paddingStart="24dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp"
+            android:text="@string/settings_title"
+            android:textColor="@color/gold"
+            android:textSize="16sp" />
+
         <LinearLayout
-            android:id="@+id/rowMusic"
+            android:id="@+id/cardSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="12dp">
+            android:background="@drawable/pixel_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <ImageView
-                android:id="@+id/ivMusicIcon"
-                android:layout_width="40dp"
-                android:layout_height="40dp" />
-
+            <!-- MUSIK -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:id="@+id/rowMusic"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
 
-                <TextView
+                <ImageView
+                    android:id="@+id/ivMusicIcon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_music"
+                        android:textColor="@color/cream"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/settings_music_desc"
+                        android:textColor="@color/px_panel_light"
+                        android:textSize="8sp" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchMusic"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="MUSIK"
-                    android:textColor="@color/cream"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Lagu latar"
-                    android:textColor="@color/px_panel_light"
-                    android:textSize="8sp" />
+                    android:thumb="@drawable/pixel_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/pixel_switch_track"
+                    app:trackTint="@null" />
             </LinearLayout>
 
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switchMusic"
-                android:layout_width="wrap_content"
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/px_panel_dark" />
+
+            <!-- EFEK SUARA -->
+            <LinearLayout
+                android:id="@+id/rowSfx"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:thumb="@drawable/pixel_switch_thumb"
-                app:thumbTint="@null"
-                app:track="@drawable/pixel_switch_track"
-                app:trackTint="@null" />
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/ivSfxIcon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_sfx"
+                        android:textColor="@color/cream"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/settings_sfx_desc"
+                        android:textColor="@color/px_panel_light"
+                        android:textSize="8sp" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchSfx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumb="@drawable/pixel_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/pixel_switch_track"
+                    app:trackTint="@null" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/px_panel_dark" />
+
+            <!-- GETAR -->
+            <LinearLayout
+                android:id="@+id/rowVibration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/ivVibrationIcon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_vibration"
+                        android:textColor="@color/cream"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/settings_vibration_desc"
+                        android:textColor="@color/px_panel_light"
+                        android:textSize="8sp" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchVibration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumb="@drawable/pixel_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/pixel_switch_track"
+                    app:trackTint="@null" />
+            </LinearLayout>
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="@color/px_panel_dark" />
-
-        <!-- EFEK SUARA -->
+        <!-- BAHASA -->
         <LinearLayout
-            android:id="@+id/rowSfx"
+            android:id="@+id/cardLanguage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="12dp">
+            android:layout_marginTop="16dp"
+            android:background="@drawable/pixel_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <ImageView
-                android:id="@+id/ivSfxIcon"
-                android:layout_width="40dp"
-                android:layout_height="40dp" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="EFEK SUARA"
-                    android:textColor="@color/cream"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Pukulan dan tombol"
-                    android:textColor="@color/px_panel_light"
-                    android:textSize="8sp" />
-            </LinearLayout>
-
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switchSfx"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:thumb="@drawable/pixel_switch_thumb"
-                app:thumbTint="@null"
-                app:track="@drawable/pixel_switch_track"
-                app:trackTint="@null" />
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/settings_language"
+                android:textColor="@color/gold"
+                android:textSize="11sp" />
+
+            <RadioGroup
+                android:id="@+id/radioGroupLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/radioIndonesian"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:button="@drawable/pixel_radio"
+                    android:paddingStart="14dp"
+                    android:text="@string/language_id"
+                    android:textColor="@color/cream"
+                    android:textSize="10sp"
+                    app:buttonTint="@null" />
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/radioEnglish"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:button="@drawable/pixel_radio"
+                    android:paddingStart="14dp"
+                    android:text="@string/language_en"
+                    android:textColor="@color/cream"
+                    android:textSize="10sp"
+                    app:buttonTint="@null" />
+            </RadioGroup>
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="@color/px_panel_dark" />
-
-        <!-- GETAR -->
-        <LinearLayout
-            android:id="@+id/rowVibration"
-            android:layout_width="match_parent"
+        <com.example.pukul_tikus.ui.PixelButton
+            android:id="@+id/btnAbout"
+            style="@style/PixelButton"
+            android:layout_width="220dp"
             android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="12dp">
+            android:layout_marginTop="20dp"
+            android:text="@string/settings_about" />
 
-            <ImageView
-                android:id="@+id/ivVibrationIcon"
-                android:layout_width="40dp"
-                android:layout_height="40dp" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="GETAR"
-                    android:textColor="@color/cream"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Saat kena bom"
-                    android:textColor="@color/px_panel_light"
-                    android:textSize="8sp" />
-            </LinearLayout>
-
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switchVibration"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:thumb="@drawable/pixel_switch_thumb"
-                app:thumbTint="@null"
-                app:track="@drawable/pixel_switch_track"
-                app:trackTint="@null" />
-        </LinearLayout>
+        <com.example.pukul_tikus.ui.PixelButton
+            android:id="@+id/btnBack"
+            style="@style/PixelButton"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/common_back" />
     </LinearLayout>
-
-    <com.example.pukul_tikus.ui.PixelButton
-        android:id="@+id/btnAbout"
-        style="@style/PixelButton"
-        android:layout_width="220dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="Tentang" />
-
-    <com.example.pukul_tikus.ui.PixelButton
-        android:id="@+id/btnBack"
-        style="@style/PixelButton"
-        android:layout_width="220dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Kembali" />
-</LinearLayout>
+</ScrollView>

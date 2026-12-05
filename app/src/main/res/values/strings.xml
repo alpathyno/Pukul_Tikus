@@ -1,7 +1,106 @@
 <resources>
-    <string name="app_name">Pukul_Tikus</string>
+    <string name="app_name" translatable="false">Pukul_Tikus</string>
     <string name="credit_made_by">DIBUAT OLEH</string>
-    <string name="credit_group">KELOMPOK 4</string>
-    <string name="credit_members">Fathy | Alif | Hera | Mutia | Nabila R. | Marsya | Zalfa</string>
-    <string name="credit_footer">© Kelompok 4</string>
+    <string name="credit_group" translatable="false">KELOMPOK 4</string>
+    <string name="credit_members" translatable="false">Fathy | Alif | Hera | Mutia | Nabila R. | Marsya | Zalfa</string>
+    <string name="credit_footer" translatable="false">© Kelompok 4</string>
+
+    <!-- umum -->
+    <string name="common_back">Kembali</string>
+    <string name="common_exit">Keluar</string>
+    <string name="common_continue">Lanjut</string>
+    <string name="common_retry">Ulangi</string>
+    <string name="common_close">Tutup</string>
+
+    <!-- menu -->
+    <string name="menu_play">Main</string>
+    <string name="menu_howto">Cara Main</string>
+    <string name="menu_settings">Pengaturan</string>
+    <string name="exit_title">KELUAR?</string>
+    <string name="exit_message">Yakin mau keluar\ndari game?</string>
+    <string name="exit_yes">Ya, keluar</string>
+    <string name="exit_no">Tidak</string>
+
+    <!-- pilih mode dan level -->
+    <string name="mode_title">PILIH MODE</string>
+    <string name="mode_level_title">MODE LEVEL</string>
+    <string name="mode_level_desc">Selesaikan level satu per satu dan kumpulkan bintang.</string>
+    <string name="mode_endless_title">MODE ENDLESS</string>
+    <string name="mode_endless_desc">Tanpa waktu dan target. Bertahan selama mungkin!</string>
+    <string name="mode_stars_info">Bintang: %1$d/%2$d</string>
+    <string name="mode_best_info">Rekor: %1$d</string>
+    <string name="mode_no_record">Belum ada rekor</string>
+    <string name="level_title">PILIH LEVEL</string>
+
+    <!-- game -->
+    <string name="game_pause_title">PAUSE</string>
+    <string name="game_endless_title" translatable="false">ENDLESS MODE</string>
+    <string name="game_level_header" translatable="false">LEVEL %1$d\nTarget %2$d</string>
+    <string name="game_score">Skor: %1$d</string>
+
+    <!-- pengantar level -->
+    <string name="intro_start">Mulai</string>
+    <string name="intro_level_title" translatable="false">LEVEL %1$d</string>
+    <string name="intro_goal">Capai %1$d poin\ndalam %2$d detik!</string>
+    <string name="intro_normal">Tikus biasa: +%1$d poin</string>
+    <string name="intro_golden">Tikus emas: +%1$d poin</string>
+    <string name="intro_bomb">Bom: -1 nyawa. Jangan dipukul!</string>
+    <string name="intro_endless_goal">Tanpa waktu dan target.\nBertahan selama mungkin!\nRekor: %1$d</string>
+    <string name="intro_endless_note">Tikus makin cepat seiring skor naik.\nGame berakhir saat nyawa habis.</string>
+    <string name="note_intro_level">Level pengenalan, santai dulu!</string>
+    <string name="note_new_bomb">BARU: bom mulai muncul!</string>
+    <string name="note_new_golden">BARU: tikus emas mulai muncul!</string>
+    <string name="note_faster">Tikus lebih cepat dari level sebelumnya.</string>
+    <string name="note_lives">Kamu punya %1$d nyawa. Bintang = sisa nyawa.</string>
+
+    <!-- hasil dan konfirmasi -->
+    <string name="result_win">LEVEL SELESAI!</string>
+    <string name="result_lose">GAGAL</string>
+    <string name="result_finished">GAME TAMAT!</string>
+    <string name="result_score_target">Skor: %1$d / %2$d</string>
+    <string name="result_new_record">REKOR BARU!</string>
+    <string name="result_best">Terbaik: %1$d</string>
+    <string name="result_gameover">GAME OVER</string>
+    <string name="result_select_level">Pilih Level</string>
+    <string name="confirm_quit_endless">Skor kali ini\ntidak akan tersimpan.</string>
+    <string name="confirm_quit_level">Progres level ini\nakan hilang.</string>
+
+    <!-- pengaturan -->
+    <string name="settings_title">PENGATURAN</string>
+    <string name="settings_music">MUSIK</string>
+    <string name="settings_music_desc">Lagu latar</string>
+    <string name="settings_sfx">EFEK SUARA</string>
+    <string name="settings_sfx_desc">Pukulan dan tombol</string>
+    <string name="settings_vibration">GETAR</string>
+    <string name="settings_vibration_desc">Saat kena bom</string>
+    <string name="settings_language">BAHASA</string>
+    <string name="language_id" translatable="false">Bahasa Indonesia</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="settings_about">Tentang</string>
+    <string name="about_title">TENTANG</string>
+    <string name="about_version">Versi %1$s</string>
+
+    <!-- cara main -->
+    <string name="howto_title">CARA MAIN</string>
+    <string name="howto_goal_title">TUJUAN</string>
+    <string name="howto_goal_body">Pukul tikus yang muncul dari lubang sebelum menghilang. Capai target skor sebelum waktu habis.</string>
+    <string name="howto_normal_title">TIKUS BIASA</string>
+    <string name="howto_normal_body">Pukul untuk mendapat %1$d poin.</string>
+    <string name="howto_golden_title">TIKUS EMAS</string>
+    <string name="howto_golden_body">Bernilai %1$d poin! Jarang muncul, jadi jangan sampai terlewat.</string>
+    <string name="howto_bomb_title">BOM</string>
+    <string name="howto_bomb_body">Jangan dipukul! Setiap bom yang kena mengurangi 1 nyawa.</string>
+    <string name="howto_lives_title">NYAWA &amp; BINTANG</string>
+    <string name="howto_lives_body">Kamu punya %1$d nyawa. Bintang yang didapat sama dengan sisa nyawa saat level selesai.</string>
+    <string name="howto_endless_title">MODE ENDLESS</string>
+    <string name="howto_endless_body">Tanpa waktu dan target. Main sampai nyawa habis, tikus makin cepat seiring skor naik. Rekor tertinggi tersimpan.</string>
+
+    <!-- layar loading -->
+    <string name="splash_loading">MEMUAT %1$d%%</string>
+    <string name="splash_tips_header" translatable="false">TIPS:</string>
+    <string name="tip_bomb">Bom mengurangi nyawa. Jangan dipukul!</string>
+    <string name="tip_golden">Tikus emas bernilai 50 poin. Jangan sampai terlewat!</string>
+    <string name="tip_stars">Bintang yang kamu dapat sama dengan sisa nyawa.</string>
+    <string name="tip_endless">Di Endless Mode, tikus makin cepat seiring skor naik.</string>
+    <string name="tip_miss">Mengetuk lubang kosong tidak ada hukumannya, jadi jangan ragu!</string>
 </resources>

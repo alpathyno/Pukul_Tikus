@@ -24,7 +24,7 @@
             style="@style/PixelButton"
             android:layout_width="220dp"
             android:layout_height="wrap_content"
-            android:text="Main" />
+            android:text="@string/menu_play" />
 
         <com.example.pukul_tikus.ui.PixelButton
             android:id="@+id/btnHowToPlay"
@@ -32,7 +32,7 @@
             android:layout_width="220dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Cara Main" />
+            android:text="@string/menu_howto" />
 
         <com.example.pukul_tikus.ui.PixelButton
             android:id="@+id/btnSettings"
@@ -48,7 +48,7 @@
             android:layout_width="220dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Keluar" />
+            android:text="@string/common_exit" />
     </LinearLayout>
 
     <TextView

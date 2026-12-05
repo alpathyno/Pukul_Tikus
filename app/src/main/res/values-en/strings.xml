@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credit_made_by">MADE BY</string>
+
+    <!-- common -->
+    <string name="common_back">Back</string>
+    <string name="common_exit">Exit</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_close">Close</string>
+
+    <!-- menu -->
+    <string name="menu_play">Play</string>
+    <string name="menu_howto">How to Play</string>
+    <string name="menu_settings">Settings</string>
+    <string name="exit_title">EXIT?</string>
+    <string name="exit_message">Are you sure you\nwant to exit?</string>
+    <string name="exit_yes">Yes, exit</string>
+    <string name="exit_no">No</string>
+
+    <!-- mode and level select -->
+    <string name="mode_title">SELECT MODE</string>
+    <string name="mode_level_title">LEVEL MODE</string>
+    <string name="mode_level_desc">Clear levels one by one and collect stars.</string>
+    <string name="mode_endless_title">ENDLESS MODE</string>
+    <string name="mode_endless_desc">No time limit or target. Survive as long as you can!</string>
+    <string name="mode_stars_info">Stars: %1$d/%2$d</string>
+    <string name="mode_best_info">Best: %1$d</string>
+    <string name="mode_no_record">No record yet</string>
+    <string name="level_title">SELECT LEVEL</string>
+
+    <!-- game -->
+    <string name="game_pause_title">PAUSED</string>
+    <string name="game_score">Score: %1$d</string>
+
+    <!-- level intro -->
+    <string name="intro_start">Start</string>
+    <string name="intro_goal">Reach %1$d points\nin %2$d seconds!</string>
+    <string name="intro_normal">Normal mole: +%1$d points</string>
+    <string name="intro_golden">Golden mole: +%1$d points</string>
+    <string name="intro_bomb">Bomb: -1 life. Don\'t hit it!</string>
+    <string name="intro_endless_goal">No time limit or target.\nSurvive as long as you can!\nBest: %1$d</string>
+    <string name="intro_endless_note">Moles get faster as your score rises.\nThe game ends when you run out of lives.</string>
+    <string name="note_intro_level">Intro level, take it easy!</string>
+    <string name="note_new_bomb">NEW: bombs start to appear!</string>
+    <string name="note_new_golden">NEW: golden moles start to appear!</string>
+    <string name="note_faster">Moles are faster than the previous level.</string>
+    <string name="note_lives">You have %1$d lives. Stars = lives left.</string>
+
+    <!-- results and confirmation -->
+    <string name="result_win">LEVEL CLEARED!</string>
+    <string name="result_lose">FAILED</string>
+    <string name="result_finished">GAME COMPLETE!</string>
+    <string name="result_score_target">Score: %1$d / %2$d</string>
+    <string name="result_new_record">NEW RECORD!</string>
+    <string name="result_best">Best: %1$d</string>
+    <string name="result_gameover">GAME OVER</string>
+    <string name="result_select_level">Select Level</string>
+    <string name="confirm_quit_endless">This run\'s score\nwill not be saved.</string>
+    <string name="confirm_quit_level">Progress on this level\nwill be lost.</string>
+
+    <!-- settings -->
+    <string name="settings_title">SETTINGS</string>
+    <string name="settings_music">MUSIC</string>
+    <string name="settings_music_desc">Background music</string>
+    <string name="settings_sfx">SOUND EFFECTS</string>
+    <string name="settings_sfx_desc">Hits and buttons</string>
+    <string name="settings_vibration">VIBRATION</string>
+    <string name="settings_vibration_desc">When you hit a bomb</string>
+    <string name="settings_language">LANGUAGE</string>
+    <string name="settings_about">About</string>
+    <string name="about_title">ABOUT</string>
+    <string name="about_version">Version %1$s</string>
+
+    <!-- how to play -->
+    <string name="howto_title">HOW TO PLAY</string>
+    <string name="howto_goal_title">GOAL</string>
+    <string name="howto_goal_body">Whack the moles that pop out of the holes before they disappear. Reach the target score before time runs out.</string>
+    <string name="howto_normal_title">NORMAL MOLE</string>
+    <string name="howto_normal_body">Hit it to earn %1$d points.</string>
+    <string name="howto_golden_title">GOLDEN MOLE</string>
+    <string name="howto_golden_body">Worth %1$d points! Rare, so don\'t miss it.</string>
+    <string name="howto_bomb_title">BOMB</string>
+    <string name="howto_bomb_body">Don\'t hit it! Every bomb you hit costs 1 life.</string>
+    <string name="howto_lives_title">LIVES &amp; STARS</string>
+    <string name="howto_lives_body">You have %1$d lives. The stars you earn equal the lives you have left when the level is cleared.</string>
+    <string name="howto_endless_title">ENDLESS MODE</string>
+    <string name="howto_endless_body">No time limit or target. Play until you run out of lives; moles get faster as your score rises. Your best score is saved.</string>
+
+    <!-- loading screen -->
+    <string name="splash_loading">LOADING %1$d%%</string>
+    <string name="tip_bomb">Bombs cost you a life. Don\'t hit them!</string>
+    <string name="tip_golden">Golden moles are worth 50 points. Don\'t miss them!</string>
+    <string name="tip_stars">The stars you earn equal your remaining lives.</string>
+    <string name="tip_endless">In Endless Mode, moles get faster as your score rises.</string>
+    <string name="tip_miss">Tapping an empty hole has no penalty, so don\'t hesitate!</string>
+</resources>

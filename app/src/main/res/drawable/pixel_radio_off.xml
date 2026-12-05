@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="27dp"
+    android:height="27dp"
+    android:viewportWidth="9"
+    android:viewportHeight="9">
+    <!-- isi gelap -->
+    <path
+        android:fillColor="#2A1A0C"
+        android:pathData="M3,1 h3 v1 h-3 z M2,2 h5 v1 h-5 z M1,3 h7 v3 h-7 z M2,6 h5 v1 h-5 z M3,7 h3 v1 h-3 z" />
+    <!-- garis tepi krem -->
+    <path
+        android:fillColor="#FFF3D6"
+        android:pathData="M2,0 h5 v1 h-5 z M1,1 h2 v1 h-2 z M6,1 h2 v1 h-2 z M0,2 h2 v1 h-2 z M7,2 h2 v1 h-2 z M0,3 h1 v3 h-1 z M8,3 h1 v3 h-1 z M0,6 h2 v1 h-2 z M7,6 h2 v1 h-2 z M1,7 h2 v1 h-2 z M6,7 h2 v1 h-2 z M2,8 h5 v1 h-5 z" />
+</vector>

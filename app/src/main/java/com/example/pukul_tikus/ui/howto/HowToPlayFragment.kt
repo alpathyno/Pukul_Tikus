@@ -27,33 +27,15 @@ class HowToPlayFragment : Fragment() {
     private val uiHandler = Handler(Looper.getMainLooper())
 
     private enum class Demo { GOAL, NORMAL, GOLDEN, BOMB, LIVES, ENDLESS }
-    private data class HowToItem(val demo: Demo, val title: String, val body: String)
+    private data class HowToItem(val demo: Demo, val titleRes: Int, val bodyRes: Int, val arg: Int? = null)
 
     private val items = listOf(
-        HowToItem(
-            Demo.GOAL, "TUJUAN",
-            "Pukul tikus yang muncul dari lubang sebelum menghilang. Capai target skor sebelum waktu habis."
-        ),
-        HowToItem(
-            Demo.NORMAL, "TIKUS BIASA",
-            "Pukul untuk mendapat ${GameEngine.NORMAL_POINTS} poin."
-        ),
-        HowToItem(
-            Demo.GOLDEN, "TIKUS EMAS",
-            "Bernilai ${GameEngine.GOLDEN_POINTS} poin! Jarang muncul, jadi jangan sampai terlewat."
-        ),
-        HowToItem(
-            Demo.BOMB, "BOM",
-            "Jangan dipukul! Setiap bom yang kena mengurangi 1 nyawa."
-        ),
-        HowToItem(
-            Demo.LIVES, "NYAWA & BINTANG",
-            "Kamu punya ${GameEngine.START_LIVES} nyawa. Bintang yang didapat sama dengan sisa nyawa saat level selesai."
-        ),
-        HowToItem(
-            Demo.ENDLESS, "MODE ENDLESS",
-            "Tanpa waktu dan target. Main sampai nyawa habis, tikus makin cepat seiring skor naik. Rekor tertinggi tersimpan."
-        )
+        HowToItem(Demo.GOAL, R.string.howto_goal_title, R.string.howto_goal_body),
+        HowToItem(Demo.NORMAL, R.string.howto_normal_title, R.string.howto_normal_body, GameEngine.NORMAL_POINTS),
+        HowToItem(Demo.GOLDEN, R.string.howto_golden_title, R.string.howto_golden_body, GameEngine.GOLDEN_POINTS),
+        HowToItem(Demo.BOMB, R.string.howto_bomb_title, R.string.howto_bomb_body),
+        HowToItem(Demo.LIVES, R.string.howto_lives_title, R.string.howto_lives_body, GameEngine.START_LIVES),
+        HowToItem(Demo.ENDLESS, R.string.howto_endless_title, R.string.howto_endless_body)
     )
 
     private val hammerSize = 0.8f      // ukuran palu dibanding jendela demo
@@ -80,8 +62,8 @@ class HowToPlayFragment : Fragment() {
 
         items.forEachIndexed { i, item ->
             val row = ItemHowtoBinding.inflate(layoutInflater, binding.llItems, false)
-            row.tvTitle.text = item.title
-            row.tvBody.text = item.body
+            row.tvTitle.text = getString(item.titleRes)
+            row.tvBody.text = if (item.arg != null) getString(item.bodyRes, item.arg) else getString(item.bodyRes)
             setupDemo(row, item.demo, i)
             binding.llItems.addView(row.root)
 

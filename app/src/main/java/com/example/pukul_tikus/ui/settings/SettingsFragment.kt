@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.example.pukul_tikus.ui.AboutDialog
 import android.widget.ImageView
 import androidx.appcompat.widget.SwitchCompat
 import androidx.fragment.app.Fragment
@@ -14,6 +13,8 @@ import com.example.pukul_tikus.data.SettingsRepository
 import com.example.pukul_tikus.databinding.FragmentSettingsBinding
 import com.example.pukul_tikus.game.Haptics
 import com.example.pukul_tikus.game.SoundPlayer
+import com.example.pukul_tikus.ui.AboutDialog
+import com.example.pukul_tikus.ui.LanguageManager
 import com.example.pukul_tikus.ui.PixelUi
 
 class SettingsFragment : Fragment() {
@@ -44,19 +45,36 @@ class SettingsFragment : Fragment() {
         }
         bindRow(binding.switchVibration, binding.ivVibrationIcon, R.drawable.ic_vibrate, settings.vibrationOn) { on ->
             settings.vibrationOn = on
-            if (on) Haptics.vibrate(requireContext(), 40L)    // contoh getaran singkat
+            if (on) Haptics.vibrate(requireContext(), 40L)
         }
 
-        // seluruh baris bisa disentuh, bukan hanya saklarnya
         binding.rowMusic.setOnClickListener { binding.switchMusic.toggle() }
         binding.rowSfx.setOnClickListener { binding.switchSfx.toggle() }
         binding.rowVibration.setOnClickListener { binding.switchVibration.toggle() }
+
+        setupLanguage()
+
         binding.btnAbout.setOnClickListener {
             AboutDialog.show(requireContext(), layoutInflater)
         }
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
 
         playEntrance()
+    }
+
+    private fun setupLanguage() {
+        val current = LanguageManager.current(requireContext())
+        // atur pilihan awal dulu, baru pasang pendengar, supaya tidak memicu ganti bahasa
+        binding.radioIndonesian.isChecked = current == LanguageManager.ID
+        binding.radioEnglish.isChecked = current == LanguageManager.EN
+
+        binding.radioGroupLanguage.setOnCheckedChangeListener { _, checkedId ->
+            val code = if (checkedId == R.id.radioEnglish) LanguageManager.EN else LanguageManager.ID
+            if (code != LanguageManager.current(requireContext())) {
+                SoundPlayer.play(SoundPlayer.Sfx.CLICK)
+                LanguageManager.set(code)      // Activity dibuat ulang, semua teks berganti
+            }
+        }
     }
 
     private fun bindRow(
@@ -72,7 +90,6 @@ class SettingsFragment : Fragment() {
         sw.setOnCheckedChangeListener { _, checked ->
             icon.animate().alpha(if (checked) 1f else 0.4f).setDuration(150).start()
             onChange(checked)
-            // urutan penting: pengaturan disimpan dulu, jadi klik tidak berbunyi saat Efek Suara baru dimatikan
             SoundPlayer.play(SoundPlayer.Sfx.CLICK)
         }
     }
@@ -84,14 +101,15 @@ class SettingsFragment : Fragment() {
             translationY = -24 * d
             animate().alpha(1f).translationY(0f).setDuration(350).start()
         }
-        listOf(binding.cardSettings, binding.btnBack).forEachIndexed { i, v ->
-            v.alpha = 0f
-            v.translationY = 40 * d
-            v.animate().alpha(1f).translationY(0f)
-                .setStartDelay(150L + i * 100L)
-                .setDuration(350)
-                .start()
-        }
+        listOf(binding.cardSettings, binding.cardLanguage, binding.btnAbout, binding.btnBack)
+            .forEachIndexed { i, v ->
+                v.alpha = 0f
+                v.translationY = 40 * d
+                v.animate().alpha(1f).translationY(0f)
+                    .setStartDelay(150L + i * 90L)
+                    .setDuration(350)
+                    .start()
+            }
     }
 
     override fun onDestroyView() {

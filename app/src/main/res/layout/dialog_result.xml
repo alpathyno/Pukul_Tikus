@@ -59,7 +59,7 @@
         android:layout_width="200dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:text="Lanjut"
+        android:text="@string/common_continue"
         android:visibility="gone" />
 
     <com.example.pukul_tikus.ui.PixelButton
@@ -67,7 +67,7 @@
         style="@style/PixelButton"
         android:layout_width="200dp"
         android:layout_height="wrap_content"
-        android:text="Ulangi" />
+        android:text="@string/common_retry" />
 
     <com.example.pukul_tikus.ui.PixelButton
         android:id="@+id/btnExit"
@@ -75,5 +75,5 @@
         android:layout_width="200dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="Keluar" />
+        android:text="@string/common_exit" />
 </LinearLayout>

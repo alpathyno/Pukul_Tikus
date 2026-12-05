@@ -30,11 +30,8 @@ class SplashFragment : Fragment() {
     private val minDurationMs = 3800L
 
     private val tips = listOf(
-        "Bom mengurangi nyawa. Jangan dipukul!",
-        "Tikus emas bernilai 50 poin. Jangan sampai terlewat!",
-        "Bintang yang kamu dapat sama dengan sisa nyawa.",
-        "Di Endless Mode, tikus makin cepat seiring skor naik.",
-        "Mengetuk lubang kosong tidak ada hukumannya, jadi jangan ragu!"
+        R.string.tip_bomb, R.string.tip_golden, R.string.tip_stars,
+        R.string.tip_endless, R.string.tip_miss
     )
 
     // semua gambar yang dimuat lebih dulu supaya game terasa mulus
@@ -61,7 +58,7 @@ class SplashFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.tvTip.text = "TIPS:\n" + tips.random()
+        binding.tvTip.text = getString(R.string.splash_tips_header) + "\n" + getString(tips.random())
         binding.progressFill.pivotX = 0f
         binding.progressFill.scaleX = 0f
 
@@ -114,7 +111,7 @@ class SplashFragment : Fragment() {
         val b = _binding ?: return
         val p = minOf(animated, real)
         b.progressFill.scaleX = p
-        b.tvLoading.text = "MEMUAT ${(p * 100).toInt()}%"
+        b.tvLoading.text = getString(R.string.splash_loading, (p * 100).toInt())
         if (p >= 1f && !navigated) {
             navigated = true
             uiHandler.postDelayed({ goNext() }, 250)

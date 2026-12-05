@@ -2,6 +2,7 @@ package com.example.pukul_tikus.ui
 
 import android.content.Context
 import android.graphics.Color
+import com.example.pukul_tikus.R
 import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import androidx.appcompat.app.AlertDialog
@@ -20,7 +21,7 @@ object AboutDialog {
         } catch (e: Exception) {
             null
         }
-        b.tvAboutVersion.text = "Versi ${version ?: "1.0"}"
+        b.tvAboutVersion.text = context.getString(R.string.about_version, version ?: "1.0")
 
         val dialog = AlertDialog.Builder(context).setView(b.root).create()
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))

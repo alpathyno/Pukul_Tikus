@@ -121,7 +121,7 @@ class GameFragment : Fragment() {
         }
 
         override fun onScoreChanged(score: Int) {
-            binding.tvScore.text = "Skor: $score"
+            binding.tvScore.text = getString(R.string.game_score, score)
         }
 
         override fun onLivesChanged(lives: Int) {
@@ -173,11 +173,11 @@ class GameFragment : Fragment() {
         userPaused = false
 
         if (isEndless) {
-            binding.tvLevel.text = "ENDLESS MODE"
+            binding.tvLevel.text = getString(R.string.game_endless_title)
         } else {
             val levelNumber = requireArguments().getInt("levelNumber")
             level = LevelRepository.levels.first { it.number == levelNumber }
-            binding.tvLevel.text = "LEVEL ${level.number}\nTarget ${level.targetScore}"
+            binding.tvLevel.text = getString(R.string.game_level_header, level.number, level.targetScore)
         }
 
         buildHoles()
@@ -249,7 +249,7 @@ class GameFragment : Fragment() {
             clearEffect(it)
             resetHole(it)
         }
-        binding.tvScore.text = "Skor: 0"
+        binding.tvScore.text = getString(R.string.game_score, 0)
         PixelUi.setHearts(
             requireContext(),
             listOf(binding.ivHeart1, binding.ivHeart2, binding.ivHeart3),
@@ -265,7 +265,7 @@ class GameFragment : Fragment() {
     private fun startLevel(next: Level) {
         level = next
         requireArguments().putInt("levelNumber", next.number)
-        binding.tvLevel.text = "LEVEL ${level.number}\nTarget ${level.targetScore}"
+        binding.tvLevel.text = getString(R.string.game_level_header, level.number, level.targetScore)
         newGame()
         showIntro()
     }
@@ -497,24 +497,35 @@ class GameFragment : Fragment() {
     }
 
     private fun showResult(win: Boolean, score: Int, stars: Int) {
+        val ctx = requireContext()
         val nextLevel = LevelRepository.levels.firstOrNull { it.number == level.number + 1 }
         val title = when {
-            !win -> "GAGAL"
-            nextLevel == null -> "GAME TAMAT!"
-            else -> "LEVEL SELESAI!"
+            !win -> ctx.getString(R.string.result_lose)
+            nextLevel == null -> ctx.getString(R.string.result_finished)
+            else -> ctx.getString(R.string.result_win)
         }
         showResultDialog(
             title = title,
             score = score,
-            scoreText = { n -> "Skor: $n / ${level.targetScore}" },
+            scoreText = { n -> ctx.getString(R.string.result_score_target, n, level.targetScore) },
             stars = stars,
             nextLevel = if (win) nextLevel else null
         )
     }
 
     private fun showEndlessResult(score: Int, newRecord: Boolean) {
-        val best = if (newRecord) "REKOR BARU!" else "Terbaik: ${progress.getEndlessBest()}"
-        showResultDialog("GAME OVER", score, { n -> "Skor: $n\n$best" }, null)
+        val ctx = requireContext()
+        val best = if (newRecord) {
+            ctx.getString(R.string.result_new_record)
+        } else {
+            ctx.getString(R.string.result_best, progress.getEndlessBest())
+        }
+        showResultDialog(
+            ctx.getString(R.string.result_gameover),
+            score,
+            { n -> ctx.getString(R.string.game_score, n) + "\n" + best },
+            null
+        )
     }
 
     private fun showResultDialog(
@@ -534,7 +545,8 @@ class GameFragment : Fragment() {
         } else {
             starViews.forEach { it.visibility = View.INVISIBLE }   // muncul satu per satu nanti
         }
-        dialogBinding.btnExit.text = if (isEndless) "Keluar" else "Pilih Level"
+        dialogBinding.btnExit.text =
+            getString(if (isEndless) R.string.common_exit else R.string.result_select_level)
 
         val dialog = AlertDialog.Builder(requireContext())
             .setView(dialogBinding.root)
@@ -629,14 +641,12 @@ class GameFragment : Fragment() {
         ConfirmDialog.show(
             context = requireContext(),
             inflater = layoutInflater,
-            title = "KELUAR?",
-            message = if (isEndless) {
-                "Skor kali ini\ntidak akan tersimpan."
-            } else {
-                "Progres level ini\nakan hilang."
-            },
-            yesText = "Ya, keluar",
-            noText = "Tidak"
+            title = getString(R.string.exit_title),
+            message = getString(
+                if (isEndless) R.string.confirm_quit_endless else R.string.confirm_quit_level
+            ),
+            yesText = getString(R.string.exit_yes),
+            noText = getString(R.string.exit_no)
         ) {
             findNavController().navigateUp()
         }
@@ -647,24 +657,21 @@ class GameFragment : Fragment() {
         binding.introItems.removeAllViews()
 
         if (isEndless) {
-            binding.tvIntroTitle.text = "ENDLESS MODE"
-            binding.tvIntroGoal.text =
-                "Tanpa waktu dan target.\nBertahan selama mungkin!\nRekor: ${progress.getEndlessBest()}"
-            addIntroRow(R.drawable.hole_mole, "Tikus biasa: +${GameEngine.NORMAL_POINTS} poin")
-            addIntroRow(R.drawable.hole_golden, "Tikus emas: +${GameEngine.GOLDEN_POINTS} poin")
-            addIntroRow(R.drawable.hole_bomb, "Bom: -1 nyawa. Jangan dipukul!")
-            binding.tvIntroNote.text =
-                "Tikus makin cepat seiring skor naik.\nGame berakhir saat nyawa habis."
+            binding.tvIntroTitle.text = getString(R.string.game_endless_title)
+            binding.tvIntroGoal.text = getString(R.string.intro_endless_goal, progress.getEndlessBest())
+            addIntroRow(R.drawable.hole_mole, getString(R.string.intro_normal, GameEngine.NORMAL_POINTS))
+            addIntroRow(R.drawable.hole_golden, getString(R.string.intro_golden, GameEngine.GOLDEN_POINTS))
+            addIntroRow(R.drawable.hole_bomb, getString(R.string.intro_bomb))
+            binding.tvIntroNote.text = getString(R.string.intro_endless_note)
         } else {
-            binding.tvIntroTitle.text = "LEVEL ${level.number}"
-            binding.tvIntroGoal.text =
-                "Capai ${level.targetScore} poin\ndalam ${level.durationSec} detik!"
-            addIntroRow(R.drawable.hole_mole, "Tikus biasa: +${GameEngine.NORMAL_POINTS} poin")
+            binding.tvIntroTitle.text = getString(R.string.intro_level_title, level.number)
+            binding.tvIntroGoal.text = getString(R.string.intro_goal, level.targetScore, level.durationSec)
+            addIntroRow(R.drawable.hole_mole, getString(R.string.intro_normal, GameEngine.NORMAL_POINTS))
             if (level.goldenChance > 0f) {
-                addIntroRow(R.drawable.hole_golden, "Tikus emas: +${GameEngine.GOLDEN_POINTS} poin")
+                addIntroRow(R.drawable.hole_golden, getString(R.string.intro_golden, GameEngine.GOLDEN_POINTS))
             }
             if (level.bombChance > 0f) {
-                addIntroRow(R.drawable.hole_bomb, "Bom: -1 nyawa. Jangan dipukul!")
+                addIntroRow(R.drawable.hole_bomb, getString(R.string.intro_bomb))
             }
             binding.tvIntroNote.text = levelNote()
         }
@@ -683,13 +690,13 @@ class GameFragment : Fragment() {
         val prev = LevelRepository.levels.firstOrNull { it.number == level.number - 1 }
         val notes = mutableListOf<String>()
         if (prev == null) {
-            notes += "Level pengenalan, santai dulu!"
+            notes += getString(R.string.note_intro_level)
         } else {
-            if (prev.bombChance == 0f && level.bombChance > 0f) notes += "BARU: bom mulai muncul!"
-            if (prev.goldenChance == 0f && level.goldenChance > 0f) notes += "BARU: tikus emas mulai muncul!"
-            if (level.moleUpTimeMs < prev.moleUpTimeMs) notes += "Tikus lebih cepat dari level sebelumnya."
+            if (prev.bombChance == 0f && level.bombChance > 0f) notes += getString(R.string.note_new_bomb)
+            if (prev.goldenChance == 0f && level.goldenChance > 0f) notes += getString(R.string.note_new_golden)
+            if (level.moleUpTimeMs < prev.moleUpTimeMs) notes += getString(R.string.note_faster)
         }
-        notes += "Kamu punya ${GameEngine.START_LIVES} nyawa. Bintang = sisa nyawa."
+        notes += getString(R.string.note_lives, GameEngine.START_LIVES)
         return notes.joinToString("\n")
     }
 

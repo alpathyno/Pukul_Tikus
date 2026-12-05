@@ -16,7 +16,7 @@
         android:paddingTop="12dp"
         android:paddingEnd="24dp"
         android:paddingBottom="14dp"
-        android:text="PILIH LEVEL"
+        android:text="@string/level_title"
         android:textColor="@color/gold"
         android:textSize="16sp" />
 
@@ -42,5 +42,5 @@
         android:layout_width="220dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:text="Kembali" />
+        android:text="@string/common_back" />
 </LinearLayout>
