@@ -136,4 +136,10 @@
     <string name="avatar_name_4">Tikus Biru</string>
     <string name="avatar_name_5">Tikus Merah</string>
     <string name="avatar_name_6">Bom</string>
+
+    <string name="intro_helmet">Tikus berhelm: 2 pukulan, +%1$d poin</string>
+    <string name="note_new_helmet">BARU: tikus berhelm mulai muncul!</string>
+    <string name="howto_helmet_title">TIKUS BERHELM</string>
+    <string name="howto_helmet_body">Pukul 2 kali untuk menjatuhkan helmnya. Bernilai %1$d poin!</string>
+    <string name="tip_helmet">Tikus berhelm butuh 2 pukulan, tapi nilainya lebih besar!</string>
 </resources>

@@ -32,7 +32,7 @@ class SplashFragment : Fragment() {
 
     private val tips = listOf(
         R.string.tip_bomb, R.string.tip_golden, R.string.tip_stars,
-        R.string.tip_endless, R.string.tip_miss
+        R.string.tip_endless, R.string.tip_miss, R.string.tip_helmet
     )
 
     // semua gambar yang dimuat lebih dulu supaya game terasa mulus

@@ -7,7 +7,8 @@ data class Level(
     val moleUpTimeMs: Long,     // berapa lama tikus muncul
     val spawnIntervalMs: Long,  // jeda kosong setelah tikus hilang
     val bombChance: Float,      // peluang yang muncul adalah bomb (0f - 1f)
-    val goldenChance: Float     // peluang yang muncul adalah golden mole
+    val goldenChance: Float,     // peluang yang muncul adalah golden mole
+    val helmetChance: Float = 0f
 ) {
     // 1 bintang = capai target, 2 bintang = 150%, 3 bintang = 200%
     fun starsFor(score: Int): Int = when {

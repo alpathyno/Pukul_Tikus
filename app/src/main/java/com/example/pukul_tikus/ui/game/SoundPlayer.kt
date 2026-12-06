@@ -12,7 +12,7 @@ import com.example.pukul_tikus.data.SettingsRepository
 
 object SoundPlayer {
 
-    enum class Sfx { HIT, GOLDEN, BOMB, WIN, LOSE, CLICK, TICK, GO, STAR }
+    enum class Sfx { HIT, GOLDEN, BOMB, WIN, LOSE, CLICK, TICK, GO, STAR, CLANG }
     enum class Track { MENU, GAME }
 
     private var initialized = false
@@ -48,6 +48,7 @@ object SoundPlayer {
         sounds[Sfx.TICK] = pool.load(app, R.raw.sfx_tick, 1)
         sounds[Sfx.GO] = pool.load(app, R.raw.sfx_go, 1)
         sounds[Sfx.STAR] = pool.load(app, R.raw.sfx_ting, 1)
+        sounds[Sfx.CLANG] = pool.load(app, R.raw.sfx_clang, 1)
         soundPool = pool
 
         MediaPlayer.create(app, R.raw.bgm_menu)?.let {

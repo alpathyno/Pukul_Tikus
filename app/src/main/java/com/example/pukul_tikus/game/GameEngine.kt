@@ -5,13 +5,14 @@ import android.os.Looper
 import com.example.pukul_tikus.data.Level
 import kotlin.random.Random
 
-enum class MoleType { NORMAL, GOLDEN, BOMB }
+enum class MoleType { NORMAL, GOLDEN, HELMET, BOMB }
 
 data class SpawnParams(
     val moleUpTimeMs: Long,
     val spawnIntervalMs: Long,
     val bombChance: Float,
-    val goldenChance: Float
+    val goldenChance: Float,
+    val helmetChance: Float
 )
 
 class GameEngine private constructor(
@@ -23,8 +24,9 @@ class GameEngine private constructor(
     interface Listener {
         fun onMoleShown(hole: Int, type: MoleType)
         fun onMoleHidden(hole: Int)
-        fun onScoreChanged(score: Int)
         fun onMoleHit(hole: Int, type: MoleType)
+        fun onHelmetHit(hole: Int)                 // pukulan pertama pada tikus berhelm
+        fun onScoreChanged(score: Int)
         fun onLivesChanged(lives: Int)
         fun onTimeChanged(secondsLeft: Int)
         fun onGameOver(score: Int, lives: Int, win: Boolean)
@@ -36,6 +38,9 @@ class GameEngine private constructor(
         const val START_LIVES = 3
         const val NORMAL_POINTS = 10
         const val GOLDEN_POINTS = 50
+        const val HELMET_POINTS = 30
+        const val HELMET_HITS = 2
+        private const val HELMET_TIME_FACTOR = 1.5f    // tikus berhelm tampil lebih lama
 
         fun forLevel(level: Level, listener: Listener) = GameEngine(
             durationSec = level.durationSec,
@@ -45,7 +50,8 @@ class GameEngine private constructor(
                     level.moleUpTimeMs,
                     level.spawnIntervalMs,
                     level.bombChance,
-                    level.goldenChance
+                    level.goldenChance,
+                    level.helmetChance
                 )
             },
             listener = listener
@@ -60,7 +66,8 @@ class GameEngine private constructor(
                     moleUpTimeMs = maxOf(500L, 1200L - step * 60L),
                     spawnIntervalMs = maxOf(150L, 400L - step * 20L),
                     bombChance = minOf(0.30f, 0.05f + step * 0.02f),
-                    goldenChance = 0.08f
+                    goldenChance = 0.08f,
+                    helmetChance = if (step >= 1) minOf(0.18f, 0.04f + (step - 1) * 0.02f) else 0f
                 )
             },
             listener = listener
@@ -74,14 +81,13 @@ class GameEngine private constructor(
     private var timeLeft = durationSec ?: 0
     private var activeHole = -1
     private var activeType = MoleType.NORMAL
+    private var helmetHitsLeft = 1
     private var lastHole = -1
     private var running = false
     private var finished = false
 
     private val spawnRunnable = Runnable { spawnMole() }
-
     private val hideRunnable = Runnable { hideMole(scheduleNext = true) }
-
     private val tickRunnable = object : Runnable {
         override fun run() {
             timeLeft--
@@ -113,8 +119,17 @@ class GameEngine private constructor(
 
     fun onHoleTapped(hole: Int) {
         if (!running || hole != activeHole) return
+
+        // tikus berhelm: pukulan pertama hanya merusak helm, tikus tetap muncul
+        if (activeType == MoleType.HELMET && helmetHitsLeft > 1) {
+            helmetHitsLeft--
+            listener.onHelmetHit(hole)
+            return
+        }
+
         handler.removeCallbacks(hideRunnable)
         listener.onMoleHit(activeHole, activeType)
+
         when (activeType) {
             MoleType.NORMAL -> {
                 score += NORMAL_POINTS
@@ -122,6 +137,10 @@ class GameEngine private constructor(
             }
             MoleType.GOLDEN -> {
                 score += GOLDEN_POINTS
+                listener.onScoreChanged(score)
+            }
+            MoleType.HELMET -> {
+                score += HELMET_POINTS
                 listener.onScoreChanged(score)
             }
             MoleType.BOMB -> {
@@ -146,16 +165,27 @@ class GameEngine private constructor(
         lastHole = hole
 
         val roll = Random.nextFloat()
+        val bomb = params.bombChance
+        val golden = bomb + params.goldenChance
+        val helmet = golden + params.helmetChance
         val type = when {
-            roll < params.bombChance -> MoleType.BOMB
-            roll < params.bombChance + params.goldenChance -> MoleType.GOLDEN
+            roll < bomb -> MoleType.BOMB
+            roll < golden -> MoleType.GOLDEN
+            roll < helmet -> MoleType.HELMET
             else -> MoleType.NORMAL
         }
 
         activeHole = hole
         activeType = type
+        helmetHitsLeft = if (type == MoleType.HELMET) HELMET_HITS else 1
+
+        val upTime = if (type == MoleType.HELMET) {
+            (params.moleUpTimeMs * HELMET_TIME_FACTOR).toLong()
+        } else {
+            params.moleUpTimeMs
+        }
         listener.onMoleShown(hole, type)
-        handler.postDelayed(hideRunnable, params.moleUpTimeMs)
+        handler.postDelayed(hideRunnable, upTime)
     }
 
     private fun hideMole(scheduleNext: Boolean) {

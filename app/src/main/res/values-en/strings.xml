@@ -127,4 +127,10 @@
     <string name="avatar_name_4">Blue Mole</string>
     <string name="avatar_name_5">Red Mole</string>
     <string name="avatar_name_6">Bomb</string>
+
+    <string name="intro_helmet">Helmet mole: 2 hits, +%1$d points</string>
+    <string name="note_new_helmet">NEW: helmeted moles start to appear!</string>
+    <string name="howto_helmet_title">HELMET MOLE</string>
+    <string name="howto_helmet_body">Hit it twice to knock off its helmet. Worth %1$d points!</string>
+    <string name="tip_helmet">Helmeted moles take 2 hits, but they\'re worth more!</string>
 </resources>

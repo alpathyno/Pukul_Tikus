@@ -14,6 +14,8 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.WindowInsetsControllerCompat
 import android.os.Handler
 import android.os.Looper
+import android.view.animation.DecelerateInterpolator
+import kotlin.random.Random
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -69,6 +71,7 @@ class GameFragment : Fragment() {
     private val rowOffsetDp = floatArrayOf(-6f, 6f, -6f)          // geser selang-seling antar baris
     private val cellViews = mutableListOf<FrameLayout>()
     private val popupViews = mutableListOf<TextView>()
+    private val debrisViews = mutableListOf<ImageView>()
     private val hitActive = BooleanArray(GameEngine.HOLE_COUNT)
     private val effectToken = IntArray(GameEngine.HOLE_COUNT)
     private val uiHandler = Handler(Looper.getMainLooper())
@@ -100,6 +103,7 @@ class GameFragment : Fragment() {
             val sprite = when (type) {
                 MoleType.NORMAL -> R.drawable.hole_mole
                 MoleType.GOLDEN -> R.drawable.hole_golden
+                MoleType.HELMET -> R.drawable.hole_helmet
                 MoleType.BOMB -> R.drawable.hole_bomb
             }
             setSprite(hole, sprite)
@@ -112,12 +116,19 @@ class GameFragment : Fragment() {
 
         override fun onMoleHit(hole: Int, type: MoleType) {
             val sfx = when (type) {
-                MoleType.NORMAL -> SoundPlayer.Sfx.HIT
+                MoleType.NORMAL, MoleType.HELMET -> SoundPlayer.Sfx.HIT
                 MoleType.GOLDEN -> SoundPlayer.Sfx.GOLDEN
                 MoleType.BOMB -> SoundPlayer.Sfx.BOMB
             }
             SoundPlayer.play(sfx)
             playHitEffect(hole, type)
+        }
+
+        // pukulan pertama pada tikus berhelm: helm retak, tikus tetap muncul
+        override fun onHelmetHit(hole: Int) {
+            SoundPlayer.play(SoundPlayer.Sfx.CLANG)
+            setSprite(hole, R.drawable.hole_helmet_cracked)
+            helmetBump(hole)
         }
 
         override fun onScoreChanged(score: Int) {
@@ -232,6 +243,7 @@ class GameFragment : Fragment() {
         resultDialog = null
         holeViews.clear()
         hammerViews.clear()
+        debrisViews.clear()
         cellViews.clear()
         popupViews.clear()
         _binding = null
@@ -295,9 +307,15 @@ class GameFragment : Fragment() {
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
             }
+            val debris = ImageView(requireContext()).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                layoutParams = FrameLayout.LayoutParams(1, 1, Gravity.CENTER)   // ukuran diatur setelah layout
+                setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.helmet_piece))
+                visibility = View.INVISIBLE
+            }
             val hammer = ImageView(requireContext()).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
-                layoutParams = FrameLayout.LayoutParams(1, 1)   // ukuran sebenarnya diatur setelah layout
+                layoutParams = FrameLayout.LayoutParams(1, 1)
                 setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.hammer))
                 visibility = View.INVISIBLE
             }
@@ -311,19 +329,23 @@ class GameFragment : Fragment() {
                 alpha = 0f
             }
             cell.addView(image)
-            cell.addView(hammer)     // di atas gambar lubang
-            cell.addView(popup)      // teks "+10" tetap paling atas
+            cell.addView(debris)
+            cell.addView(hammer)
+            cell.addView(popup)
             binding.gridHoles.addView(cell)
 
             cell.doOnLayout {
                 val hs = (it.width * HAMMER_SIZE).toInt()
                 hammer.layoutParams = FrameLayout.LayoutParams(hs, hs)
+                val ds = (it.width * 0.5f).toInt()
+                debris.layoutParams = FrameLayout.LayoutParams(ds, ds, Gravity.CENTER)
             }
 
             holeViews.add(image)
             cellViews.add(cell)
             popupViews.add(popup)
             hammerViews.add(hammer)
+            debrisViews.add(debris)
             resetHole(i)
         }
     }
@@ -398,6 +420,8 @@ class GameFragment : Fragment() {
         image.animate().cancel()
         image.scaleX = 1f
         image.scaleY = 1f
+        debrisViews[hole].animate().cancel()
+        debrisViews[hole].visibility = View.INVISIBLE
         cellViews[hole].translationZ = 0f
     }
 
@@ -443,6 +467,19 @@ class GameFragment : Fragment() {
                 endEffectLater(hole, token, 450L)
             }
 
+            MoleType.HELMET -> {
+                setSprite(hole, R.drawable.hole_mole_hit)       // helm sudah lepas, tikus pusing
+                image.pivotX = image.width / 2f
+                image.pivotY = image.height.toFloat()
+                image.animate().scaleX(1.12f).scaleY(0.8f).setDuration(70)
+                    .withEndAction {
+                        image.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
+                    }.start()
+                flyHelmet(hole)
+                showPopup(popupViews[hole], "+${GameEngine.HELMET_POINTS}", R.color.accent_orange, 16f)
+                endEffectLater(hole, token, 450L)
+            }
+
             MoleType.BOMB -> {
                 val frames = listOf(
                     R.drawable.explosion_1, R.drawable.explosion_2,
@@ -465,6 +502,45 @@ class GameFragment : Fragment() {
                 endEffectLater(hole, token, frames.size * 70L + 120L)
             }
         }
+    }
+
+    // pukulan pertama: tikus membal sedikit dan muncul tulisan CLANG!
+    private fun helmetBump(hole: Int) {
+        val image = holeViews[hole]
+        image.animate().cancel()
+        image.scaleX = 1f
+        image.scaleY = 1f
+        image.pivotX = image.width / 2f
+        image.pivotY = image.height.toFloat()
+        image.animate().scaleX(1.1f).scaleY(0.88f).setDuration(60)
+            .withEndAction {
+                image.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+            }.start()
+        showPopup(popupViews[hole], "CLANG!", R.color.cream, 11f)
+    }
+
+    // pukulan kedua: helm terlempar ke atas sambil berputar
+    private fun flyHelmet(hole: Int) {
+        val w = cellViews[hole].width.toFloat()
+        val debris = debrisViews[hole]
+        val side = if (Random.nextBoolean()) 1f else -1f
+
+        debris.animate().cancel()
+        debris.translationX = 0f
+        debris.translationY = -0.25f * w
+        debris.rotation = 0f
+        debris.alpha = 1f
+        debris.visibility = View.VISIBLE
+        debris.animate()
+            .setStartDelay(0)
+            .translationX(side * 0.45f * w)
+            .translationY(-1.05f * w)
+            .rotation(side * 540f)
+            .alpha(0f)
+            .setDuration(650)
+            .setInterpolator(DecelerateInterpolator())
+            .withEndAction { debris.visibility = View.INVISIBLE }
+            .start()
     }
 
     private fun showPopup(popup: TextView, text: String, colorRes: Int, sizeSp: Float) {
@@ -661,6 +737,7 @@ class GameFragment : Fragment() {
             binding.tvIntroGoal.text = getString(R.string.intro_endless_goal, progress.getEndlessBest())
             addIntroRow(R.drawable.hole_mole, getString(R.string.intro_normal, GameEngine.NORMAL_POINTS))
             addIntroRow(R.drawable.hole_golden, getString(R.string.intro_golden, GameEngine.GOLDEN_POINTS))
+            addIntroRow(R.drawable.hole_helmet, getString(R.string.intro_helmet, GameEngine.HELMET_POINTS))
             addIntroRow(R.drawable.hole_bomb, getString(R.string.intro_bomb))
             binding.tvIntroNote.text = getString(R.string.intro_endless_note)
         } else {
@@ -669,6 +746,9 @@ class GameFragment : Fragment() {
             addIntroRow(R.drawable.hole_mole, getString(R.string.intro_normal, GameEngine.NORMAL_POINTS))
             if (level.goldenChance > 0f) {
                 addIntroRow(R.drawable.hole_golden, getString(R.string.intro_golden, GameEngine.GOLDEN_POINTS))
+            }
+            if (level.helmetChance > 0f) {
+                addIntroRow(R.drawable.hole_helmet, getString(R.string.intro_helmet, GameEngine.HELMET_POINTS))
             }
             if (level.bombChance > 0f) {
                 addIntroRow(R.drawable.hole_bomb, getString(R.string.intro_bomb))
@@ -694,6 +774,7 @@ class GameFragment : Fragment() {
         } else {
             if (prev.bombChance == 0f && level.bombChance > 0f) notes += getString(R.string.note_new_bomb)
             if (prev.goldenChance == 0f && level.goldenChance > 0f) notes += getString(R.string.note_new_golden)
+            if (prev.helmetChance == 0f && level.helmetChance > 0f) notes += getString(R.string.note_new_helmet)
             if (level.moleUpTimeMs < prev.moleUpTimeMs) notes += getString(R.string.note_faster)
         }
         notes += getString(R.string.note_lives, GameEngine.START_LIVES)

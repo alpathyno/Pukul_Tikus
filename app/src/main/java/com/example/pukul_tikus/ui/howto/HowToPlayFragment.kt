@@ -26,13 +26,14 @@ class HowToPlayFragment : Fragment() {
     private val binding get() = _binding!!
     private val uiHandler = Handler(Looper.getMainLooper())
 
-    private enum class Demo { GOAL, NORMAL, GOLDEN, BOMB, LIVES, ENDLESS }
+    private enum class Demo { GOAL, NORMAL, GOLDEN, HELMET, BOMB, LIVES, ENDLESS }
     private data class HowToItem(val demo: Demo, val titleRes: Int, val bodyRes: Int, val arg: Int? = null)
 
     private val items = listOf(
         HowToItem(Demo.GOAL, R.string.howto_goal_title, R.string.howto_goal_body),
         HowToItem(Demo.NORMAL, R.string.howto_normal_title, R.string.howto_normal_body, GameEngine.NORMAL_POINTS),
         HowToItem(Demo.GOLDEN, R.string.howto_golden_title, R.string.howto_golden_body, GameEngine.GOLDEN_POINTS),
+        HowToItem(Demo.HELMET, R.string.howto_helmet_title, R.string.howto_helmet_body, GameEngine.HELMET_POINTS),
         HowToItem(Demo.BOMB, R.string.howto_bomb_title, R.string.howto_bomb_body),
         HowToItem(Demo.LIVES, R.string.howto_lives_title, R.string.howto_lives_body, GameEngine.START_LIVES),
         HowToItem(Demo.ENDLESS, R.string.howto_endless_title, R.string.howto_endless_body)
@@ -141,6 +142,29 @@ class HowToPlayFragment : Fragment() {
                         }
                     },
                     1700L to { setIcon(r, R.drawable.hole_empty) }
+                )
+            }
+
+            Demo.HELMET -> {
+                setIcon(r, R.drawable.hole_empty)
+                loop(
+                    start, 3800L,
+                    0L to { setIcon(r, R.drawable.hole_helmet); pop(r.ivIcon) },
+                    800L to {
+                        swing(r) {
+                            setIcon(r, R.drawable.hole_helmet_cracked)
+                            squash(r.ivIcon)
+                            showPopup(r.tvPopup, "CLANG!", R.color.cream, 11f)
+                        }
+                    },
+                    1800L to {
+                        swing(r) {
+                            setIcon(r, R.drawable.hole_mole_hit)
+                            squash(r.ivIcon)
+                            showPopup(r.tvPopup, "+${GameEngine.HELMET_POINTS}", R.color.accent_orange, 14f)
+                        }
+                    },
+                    2700L to { setIcon(r, R.drawable.hole_empty) }
                 )
             }
 
