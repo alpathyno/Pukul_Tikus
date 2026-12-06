@@ -29,7 +29,8 @@ class MainActivity : AppCompatActivity() {
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navHost.navController.addOnDestinationChangedListener { _, destination, _ ->
             val bgRes = when (destination.id) {
-                R.id.splashFragment, R.id.mainMenuFragment, R.id.modeSelectFragment,
+                R.id.splashFragment, R.id.loginFragment, R.id.registerFragment,
+                R.id.mainMenuFragment, R.id.modeSelectFragment,
                 R.id.settingsFragment, R.id.howToPlayFragment -> R.drawable.bg_menu
                 R.id.levelSelectFragment -> R.drawable.bg_map
                 R.id.gameFragment -> R.drawable.bg_game

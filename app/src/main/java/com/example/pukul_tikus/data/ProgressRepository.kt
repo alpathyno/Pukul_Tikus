@@ -4,7 +4,9 @@ import android.content.Context
 
 class ProgressRepository(context: Context) {
 
-    private val prefs = context.getSharedPreferences("progress", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(
+        SessionManager(context).progressPrefsName(), Context.MODE_PRIVATE
+    )
 
     fun getStars(levelNumber: Int): Int = prefs.getInt("stars_$levelNumber", 0)
 

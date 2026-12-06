@@ -103,4 +103,37 @@
     <string name="tip_stars">Bintang yang kamu dapat sama dengan sisa nyawa.</string>
     <string name="tip_endless">Di Endless Mode, tikus makin cepat seiring skor naik.</string>
     <string name="tip_miss">Mengetuk lubang kosong tidak ada hukumannya, jadi jangan ragu!</string>
+
+    <!-- akun -->
+    <string name="auth_login_title">MASUK</string>
+    <string name="auth_register_title">DAFTAR</string>
+    <string name="auth_username">Nama pemain</string>
+    <string name="auth_password">Kata sandi</string>
+    <string name="auth_confirm_password">Ulangi kata sandi</string>
+    <string name="auth_show_password">Tampilkan kata sandi</string>
+    <string name="auth_login_button">Masuk</string>
+    <string name="auth_register_button">Buat Akun Baru</string>
+    <string name="auth_create_button">Daftar</string>
+    <string name="auth_guest_button">Main sebagai Tamu</string>
+    <string name="auth_avatar_label">PILIH AVATAR</string>
+    <string name="auth_agree">Saya setuju progres permainan disimpan di perangkat ini.</string>
+    <string name="auth_error_empty">Isi nama pemain dan kata sandi.</string>
+    <string name="auth_error_wrong">Nama pemain atau kata sandi salah.</string>
+    <string name="auth_error_username">Nama pemain 3-16 karakter: huruf, angka, atau _</string>
+    <string name="auth_error_password">Kata sandi minimal 4 karakter.</string>
+    <string name="auth_error_mismatch">Kata sandi tidak sama.</string>
+    <string name="auth_error_agree">Centang persetujuan dulu.</string>
+    <string name="auth_error_taken">Nama pemain sudah dipakai.</string>
+    <string name="menu_greeting">Halo, %1$s!</string>
+    <string name="menu_guest_name">Tamu</string>
+    <string name="settings_account_desc">Progres tersimpan di akun ini.</string>
+    <string name="settings_account_guest_desc">Progres tamu disimpan di HP ini.</string>
+    <string name="settings_switch_account">Ganti Akun</string>
+    <string name="settings_login_register">Masuk / Daftar</string>
+    <string name="avatar_name_1">Tikus Cokelat</string>
+    <string name="avatar_name_2">Tikus Emas</string>
+    <string name="avatar_name_3">Tikus Hijau</string>
+    <string name="avatar_name_4">Tikus Biru</string>
+    <string name="avatar_name_5">Tikus Merah</string>
+    <string name="avatar_name_6">Bom</string>
 </resources>

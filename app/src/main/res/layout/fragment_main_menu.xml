@@ -63,4 +63,33 @@
         android:text="@string/credit_footer"
         android:textColor="@color/cream"
         android:textSize="7sp" />
+
+    <LinearLayout
+        android:id="@+id/badgeProfile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/pixel_panel"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <ImageView
+            android:id="@+id/ivProfileAvatar"
+            android:layout_width="30dp"
+            android:layout_height="30dp" />
+
+        <TextView
+            android:id="@+id/tvProfileName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
+            android:maxWidth="170dp"
+            android:maxLines="1"
+            android:textColor="@color/cream"
+            android:textSize="9sp" />
+    </LinearLayout>
 </FrameLayout>

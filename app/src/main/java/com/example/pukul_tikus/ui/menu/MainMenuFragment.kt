@@ -11,6 +11,9 @@ import android.view.animation.OvershootInterpolator
 import kotlin.math.PI
 import kotlin.math.sin
 import com.example.pukul_tikus.ui.ConfirmDialog
+import com.example.pukul_tikus.data.SessionManager
+import com.example.pukul_tikus.ui.Avatars
+import com.example.pukul_tikus.ui.PixelUi
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import androidx.fragment.app.Fragment
@@ -50,6 +53,15 @@ class MainMenuFragment : Fragment() {
         binding.btnHowToPlay.setOnClickListener {
             findNavController().navigate(R.id.action_mainMenu_to_howToPlay)
         }
+
+        val account = SessionManager(requireContext()).currentAccount()
+        binding.ivProfileAvatar.setImageDrawable(
+            PixelUi.drawable(requireContext(), Avatars.drawableFor(account?.avatar))
+        )
+        binding.tvProfileName.text = getString(
+            R.string.menu_greeting,
+            account?.username ?: getString(R.string.menu_guest_name)
+        )
 
         playEntrance()
         startLogoFloat()

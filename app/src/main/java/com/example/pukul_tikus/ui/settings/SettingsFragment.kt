@@ -14,6 +14,8 @@ import com.example.pukul_tikus.databinding.FragmentSettingsBinding
 import com.example.pukul_tikus.game.Haptics
 import com.example.pukul_tikus.game.SoundPlayer
 import com.example.pukul_tikus.ui.AboutDialog
+import com.example.pukul_tikus.data.SessionManager
+import com.example.pukul_tikus.ui.Avatars
 import com.example.pukul_tikus.ui.LanguageManager
 import com.example.pukul_tikus.ui.PixelUi
 
@@ -59,6 +61,23 @@ class SettingsFragment : Fragment() {
         }
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
 
+        val session = SessionManager(requireContext())
+        val account = session.currentAccount()
+        binding.ivAccountAvatar.setImageDrawable(
+            PixelUi.drawable(requireContext(), Avatars.drawableFor(account?.avatar))
+        )
+        binding.tvAccountName.text = account?.username ?: getString(R.string.menu_guest_name)
+        binding.tvAccountDesc.text = getString(
+            if (account != null) R.string.settings_account_desc else R.string.settings_account_guest_desc
+        )
+        binding.btnSwitchAccount.text = getString(
+            if (account != null) R.string.settings_switch_account else R.string.settings_login_register
+        )
+        binding.btnSwitchAccount.setOnClickListener {
+            session.logout()
+            findNavController().navigate(R.id.action_global_login)
+        }
+
         playEntrance()
     }
 
@@ -101,7 +120,7 @@ class SettingsFragment : Fragment() {
             translationY = -24 * d
             animate().alpha(1f).translationY(0f).setDuration(350).start()
         }
-        listOf(binding.cardSettings, binding.cardLanguage, binding.btnAbout, binding.btnBack)
+        listOf(binding.cardAccount, binding.cardSettings, binding.cardLanguage, binding.btnAbout, binding.btnBack)
             .forEachIndexed { i, v ->
                 v.alpha = 0f
                 v.translationY = 40 * d

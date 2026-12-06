@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.LinearInterpolator
+import com.example.pukul_tikus.data.SessionManager
 import android.view.animation.OvershootInterpolator
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -120,7 +121,10 @@ class SplashFragment : Fragment() {
 
     private fun goNext() {
         if (_binding == null) return
-        findNavController().navigate(R.id.action_splash_to_mainMenu)
+        val loggedIn = SessionManager(requireContext()).hasSession()
+        findNavController().navigate(
+            if (loggedIn) R.id.action_splash_to_mainMenu else R.id.action_splash_to_login
+        )
     }
 
     override fun onDestroyView() {
