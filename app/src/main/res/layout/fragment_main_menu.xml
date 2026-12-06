@@ -40,7 +40,7 @@
             android:layout_width="220dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Pengaturan" />
+            android:text="@string/menu_settings" />
 
         <com.example.pukul_tikus.ui.PixelButton
             android:id="@+id/btnExit"

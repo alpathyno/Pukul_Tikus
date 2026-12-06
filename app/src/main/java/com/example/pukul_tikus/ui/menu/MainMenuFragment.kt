@@ -109,10 +109,10 @@ class MainMenuFragment : Fragment() {
         ConfirmDialog.show(
             context = requireContext(),
             inflater = layoutInflater,
-            title = "KELUAR?",
-            message = "Yakin mau keluar\ndari game?",
-            yesText = "Ya, keluar",
-            noText = "Tidak"
+            title = getString(R.string.exit_title),
+            message = getString(R.string.exit_message),
+            yesText = getString(R.string.exit_yes),
+            noText = getString(R.string.exit_no)
         ) {
             requireActivity().finish()
         }
