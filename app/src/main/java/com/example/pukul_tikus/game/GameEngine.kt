@@ -85,6 +85,9 @@ class GameEngine private constructor(
     private var lastHole = -1
     private var running = false
     private var finished = false
+    // mode petunjuk: tikus pertama bertahan sampai dipukul
+    var holdFirstMole = false
+    private var firstHitDone = false
 
     private val spawnRunnable = Runnable { spawnMole() }
     private val hideRunnable = Runnable { hideMole(scheduleNext = true) }
@@ -129,6 +132,7 @@ class GameEngine private constructor(
 
         handler.removeCallbacks(hideRunnable)
         listener.onMoleHit(activeHole, activeType)
+        firstHitDone = true
 
         when (activeType) {
             MoleType.NORMAL -> {
@@ -185,7 +189,9 @@ class GameEngine private constructor(
             params.moleUpTimeMs
         }
         listener.onMoleShown(hole, type)
-        handler.postDelayed(hideRunnable, upTime)
+        if (!(holdFirstMole && !firstHitDone)) {
+            handler.postDelayed(hideRunnable, upTime)
+        }
     }
 
     private fun hideMole(scheduleNext: Boolean) {

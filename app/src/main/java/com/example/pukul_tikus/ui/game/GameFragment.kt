@@ -77,6 +77,9 @@ class GameFragment : Fragment() {
     private val uiHandler = Handler(Looper.getMainLooper())
     private var resultDialog: AlertDialog? = null
     private var introShowing = false
+    private var tutorialStep = -1      // -1 tidak aktif, 0 menunggu pukulan pertama, 1 petunjuk skor dan nyawa
+    private var hintToken = 0
+    private var hintBounce: ObjectAnimator? = null
     private var countingDown = false
     private var countdownIndex = 0
     private val countdownLabels = listOf("3", "2", "1", "GO!")
@@ -107,14 +110,17 @@ class GameFragment : Fragment() {
                 MoleType.BOMB -> R.drawable.hole_bomb
             }
             setSprite(hole, sprite)
+            if (tutorialStep == 0) showHoleHint(hole)
         }
 
         override fun onMoleHidden(hole: Int) {
+            if (tutorialStep == 0) hideHint()
             // kalau efek pukulan sedang jalan, biarkan efeknya selesai dulu
             if (!hitActive[hole]) resetHole(hole)
         }
 
         override fun onMoleHit(hole: Int, type: MoleType) {
+            if (tutorialStep == 0) onFirstHit()
             val sfx = when (type) {
                 MoleType.NORMAL, MoleType.HELMET -> SoundPlayer.Sfx.HIT
                 MoleType.GOLDEN -> SoundPlayer.Sfx.GOLDEN
@@ -245,6 +251,7 @@ class GameFragment : Fragment() {
         hammerViews.clear()
         debrisViews.clear()
         cellViews.clear()
+        hintBounce?.cancel()
         popupViews.clear()
         _binding = null
     }
@@ -256,6 +263,9 @@ class GameFragment : Fragment() {
         } else {
             GameEngine.forLevel(level, listener)
         }
+        tutorialStep = if (!isEndless && level.number == 1 && !progress.isTutorialSeen()) 0 else -1
+        engine.holdFirstMole = tutorialStep == 0
+        hideHint()
         binding.gridHoles.translationX = 0f
         holeViews.indices.forEach {
             clearEffect(it)
@@ -711,6 +721,118 @@ class GameFragment : Fragment() {
         userPaused = false
         binding.pauseOverlay.visibility = View.GONE
         engine.start()
+    }
+
+    // ---------------- petunjuk bermain pertama kali ----------------
+
+    private fun showHoleHint(hole: Int) {
+        val cell = cellViews[hole]
+        val d = resources.displayMetrics.density
+        val cellLoc = IntArray(2)
+        val layerLoc = IntArray(2)
+        cell.getLocationInWindow(cellLoc)
+        binding.hintLayer.getLocationInWindow(layerLoc)
+
+        val w = cell.width * cell.scaleX
+        val h = cell.height * cell.scaleY
+        val cx = cellLoc[0] - layerLoc[0] + w / 2f
+        val cy = cellLoc[1] - layerLoc[1] + h / 2f
+        val headTop = cy - 0.45f * w
+        val headBottom = cy + 0.35f * w
+
+        // kalau lubang dekat bagian atas layar, panah dan teks pindah ke bawah lubang
+        val above = headTop > 150 * d
+        placeHint(getString(R.string.tutorial_tap), cx, if (above) headTop else headBottom, pointDown = above)
+    }
+
+    private fun showHudHint(target: View, textRes: Int) {
+        val layerLoc = IntArray(2)
+        val targetLoc = IntArray(2)
+        binding.hintLayer.getLocationInWindow(layerLoc)
+        target.getLocationInWindow(targetLoc)
+        val cx = targetLoc[0] - layerLoc[0] + target.width / 2f
+        val bottom = targetLoc[1] - layerLoc[1] + target.height.toFloat()
+        placeHint(getString(textRes), cx, bottom, pointDown = false)
+    }
+
+    // anchorY = titik yang ditunjuk panah (ujung panah menyentuh titik ini)
+    private fun placeHint(text: String, cx: Float, anchorY: Float, pointDown: Boolean) {
+        val d = resources.displayMetrics.density
+        val layer = binding.hintLayer
+        val arrow = binding.hintArrow
+        val bubble = binding.hintBubble
+        val token = ++hintToken
+
+        bubble.text = text
+        arrow.setImageDrawable(PixelUi.drawable(requireContext(), R.drawable.hint_arrow))
+        arrow.rotation = if (pointDown) 0f else 180f
+        layer.animate().cancel()
+        layer.alpha = 0f
+        layer.visibility = View.VISIBLE
+
+        // tunggu sampai ukuran panah dan papan teks diketahui
+        layer.post {
+            if (_binding == null || token != hintToken) return@post
+            val ah = arrow.height.toFloat()
+            val aw = arrow.width.toFloat()
+            val bw = bubble.width.toFloat()
+            val bh = bubble.height.toFloat()
+
+            val arrowTop = if (pointDown) anchorY - ah - 2 * d else anchorY + 2 * d
+            val bubbleTop = if (pointDown) arrowTop - bh - 6 * d else arrowTop + ah + 6 * d
+            val margin = 12 * d
+            val maxX = (layer.width - bw - margin).coerceAtLeast(margin)
+
+            arrow.translationX = cx - aw / 2f
+            arrow.translationY = arrowTop
+            bubble.translationX = (cx - bw / 2f).coerceIn(margin, maxX)
+            bubble.translationY = bubbleTop
+
+            layer.animate().setStartDelay(0).alpha(1f).setDuration(250).start()
+            startHintBounce(arrow, pointDown)
+        }
+    }
+
+    private fun startHintBounce(arrow: View, pointDown: Boolean) {
+        hintBounce?.cancel()
+        val d = resources.displayMetrics.density
+        val base = arrow.translationY
+        hintBounce = ObjectAnimator.ofFloat(
+            arrow, View.TRANSLATION_Y, base, base + (if (pointDown) 8 else -8) * d
+        ).apply {
+            duration = 450
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+            start()
+        }
+    }
+
+    private fun hideHint() {
+        hintToken++
+        hintBounce?.cancel()
+        hintBounce = null
+        val b = _binding ?: return
+        b.hintLayer.animate().cancel()
+        b.hintLayer.visibility = View.GONE
+    }
+
+    // pukulan pertama kena: tandai sudah lihat, lalu tampilkan petunjuk skor dan nyawa
+    private fun onFirstHit() {
+        progress.markTutorialSeen()
+        tutorialStep = 1
+        hideHint()
+        uiHandler.postDelayed({
+            if (_binding != null && tutorialStep == 1) showHudHint(binding.tvScore, R.string.tutorial_score)
+        }, 800L)
+        uiHandler.postDelayed({
+            if (_binding != null && tutorialStep == 1) showHudHint(binding.ivHeart2, R.string.tutorial_lives)
+        }, 4200L)
+        uiHandler.postDelayed({
+            if (_binding != null && tutorialStep == 1) {
+                hideHint()
+                tutorialStep = -1
+            }
+        }, 7600L)
     }
 
     private fun confirmQuit() {

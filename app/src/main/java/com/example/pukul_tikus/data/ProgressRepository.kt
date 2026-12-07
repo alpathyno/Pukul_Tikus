@@ -30,4 +30,14 @@ class ProgressRepository(context: Context) {
         }
         return false
     }
+
+    fun isTutorialSeen(): Boolean = prefs.getBoolean("tutorial_seen", false)
+
+    fun markTutorialSeen() {
+        prefs.edit().putBoolean("tutorial_seen", true).apply()
+    }
+
+    fun resetTutorial() {
+        prefs.edit().putBoolean("tutorial_seen", false).apply()
+    }
 }

@@ -300,6 +300,14 @@
         </LinearLayout>
 
         <com.example.pukul_tikus.ui.PixelButton
+            android:id="@+id/btnReplayTutorial"
+            style="@style/PixelButton"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/settings_replay_tutorial" />
+
+        <com.example.pukul_tikus.ui.PixelButton
             android:id="@+id/btnAbout"
             style="@style/PixelButton"
             android:layout_width="220dp"

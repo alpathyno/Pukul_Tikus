@@ -142,4 +142,10 @@
     <string name="howto_helmet_title">TIKUS BERHELM</string>
     <string name="howto_helmet_body">Pukul 2 kali untuk menjatuhkan helmnya. Bernilai %1$d poin!</string>
     <string name="tip_helmet">Tikus berhelm butuh 2 pukulan, tapi nilainya lebih besar!</string>
+
+    <string name="tutorial_tap">Ketuk tikus untuk memukulnya!</string>
+    <string name="tutorial_score">Tiap pukulan menambah skor. Capai target sebelum waktu habis!</string>
+    <string name="tutorial_lives">Hati adalah nyawamu. Jangan sampai habis!</string>
+    <string name="settings_replay_tutorial">Ulangi Petunjuk</string>
+    <string name="settings_tutorial_reset">Petunjuk akan muncul lagi di Level 1.</string>
 </resources>

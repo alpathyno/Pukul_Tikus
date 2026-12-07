@@ -96,7 +96,7 @@
     <string name="tip_miss">Tapping an empty hole has no penalty, so don\'t hesitate!</string>
 
     <!-- account -->
-    <string name="auth_login_title">LOG IN</string>
+    <string name="auth_login_title">LOGIN</string>
     <string name="auth_register_title">SIGN UP</string>
     <string name="auth_username">Player name</string>
     <string name="auth_password">Password</string>
@@ -133,4 +133,10 @@
     <string name="howto_helmet_title">HELMET MOLE</string>
     <string name="howto_helmet_body">Hit it twice to knock off its helmet. Worth %1$d points!</string>
     <string name="tip_helmet">Helmeted moles take 2 hits, but they\'re worth more!</string>
+
+    <string name="tutorial_tap">Tap the mole to whack it!</string>
+    <string name="tutorial_score">Every hit adds to your score. Reach the target before time runs out!</string>
+    <string name="tutorial_lives">Hearts are your lives. Don\'t lose them all!</string>
+    <string name="settings_replay_tutorial">Replay Tutorial</string>
+    <string name="settings_tutorial_reset">The tutorial will show again in Level 1.</string>
 </resources>

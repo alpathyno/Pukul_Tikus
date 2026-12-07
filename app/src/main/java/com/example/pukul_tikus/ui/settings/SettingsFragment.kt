@@ -6,6 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.appcompat.widget.SwitchCompat
+import android.widget.Toast
+import com.example.pukul_tikus.data.ProgressRepository
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.pukul_tikus.R
@@ -60,6 +62,11 @@ class SettingsFragment : Fragment() {
             AboutDialog.show(requireContext(), layoutInflater)
         }
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+
+        binding.btnReplayTutorial.setOnClickListener {
+            ProgressRepository(requireContext()).resetTutorial()
+            Toast.makeText(requireContext(), R.string.settings_tutorial_reset, Toast.LENGTH_SHORT).show()
+        }
 
         val session = SessionManager(requireContext())
         val account = session.currentAccount()
