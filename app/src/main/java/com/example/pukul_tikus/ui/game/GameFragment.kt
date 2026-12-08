@@ -10,6 +10,10 @@ import androidx.core.view.WindowInsetsCompat
 import android.animation.ValueAnimator
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.LinearInterpolator
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
 import androidx.core.view.doOnLayout
 import androidx.core.view.WindowInsetsControllerCompat
 import android.os.Handler
@@ -194,7 +198,7 @@ class GameFragment : Fragment() {
         } else {
             val levelNumber = requireArguments().getInt("levelNumber")
             level = LevelRepository.levels.first { it.number == levelNumber }
-            binding.tvLevel.text = getString(R.string.game_level_header, level.number, level.targetScore)
+            binding.tvLevel.text = levelHeader()
         }
 
         buildHoles()
@@ -287,9 +291,24 @@ class GameFragment : Fragment() {
     private fun startLevel(next: Level) {
         level = next
         requireArguments().putInt("levelNumber", next.number)
-        binding.tvLevel.text = getString(R.string.game_level_header, level.number, level.targetScore)
+        binding.tvLevel.text = levelHeader()
         newGame()
         showIntro()
+    }
+
+    // "LEVEL 1" emas dan besar, "Target 100" krem dan lebih kecil
+    private fun levelHeader(): CharSequence {
+        val raw = getString(R.string.game_level_header, level.number, level.targetScore)
+        val cut = raw.indexOf('\n')
+        val text = SpannableString(raw)
+        if (cut > 0) {
+            val gold = ContextCompat.getColor(requireContext(), R.color.gold)
+            val cream = ContextCompat.getColor(requireContext(), R.color.cream)
+            text.setSpan(ForegroundColorSpan(gold), 0, cut, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            text.setSpan(ForegroundColorSpan(cream), cut + 1, raw.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            text.setSpan(RelativeSizeSpan(0.65f), cut + 1, raw.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        return text
     }
 
     private fun buildHoles() {
