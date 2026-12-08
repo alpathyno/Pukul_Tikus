@@ -897,6 +897,7 @@ class GameFragment : Fragment() {
             if (prev.bombChance == 0f && level.bombChance > 0f) notes += getString(R.string.note_new_bomb)
             if (prev.goldenChance == 0f && level.goldenChance > 0f) notes += getString(R.string.note_new_golden)
             if (prev.helmetChance == 0f && level.helmetChance > 0f) notes += getString(R.string.note_new_helmet)
+            if (level.maxMoles > prev.maxMoles) notes += getString(R.string.note_multi_moles)
             if (level.moleUpTimeMs < prev.moleUpTimeMs) notes += getString(R.string.note_faster)
         }
         notes += getString(R.string.note_lives, GameEngine.START_LIVES)

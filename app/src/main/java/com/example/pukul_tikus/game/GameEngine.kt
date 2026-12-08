@@ -12,7 +12,8 @@ data class SpawnParams(
     val spawnIntervalMs: Long,
     val bombChance: Float,
     val goldenChance: Float,
-    val helmetChance: Float
+    val helmetChance: Float,
+    val maxMoles: Int
 )
 
 class GameEngine private constructor(
@@ -40,6 +41,7 @@ class GameEngine private constructor(
         const val GOLDEN_POINTS = 50
         const val HELMET_POINTS = 30
         const val HELMET_HITS = 2
+        private const val MAX_SLOTS = 3
         private const val HELMET_TIME_FACTOR = 1.5f    // tikus berhelm tampil lebih lama
 
         fun forLevel(level: Level, listener: Listener) = GameEngine(
@@ -51,7 +53,8 @@ class GameEngine private constructor(
                     level.spawnIntervalMs,
                     level.bombChance,
                     level.goldenChance,
-                    level.helmetChance
+                    level.helmetChance,
+                    level.maxMoles
                 )
             },
             listener = listener
@@ -67,30 +70,42 @@ class GameEngine private constructor(
                     spawnIntervalMs = maxOf(150L, 400L - step * 20L),
                     bombChance = minOf(0.30f, 0.05f + step * 0.02f),
                     goldenChance = 0.08f,
-                    helmetChance = if (step >= 1) minOf(0.18f, 0.04f + (step - 1) * 0.02f) else 0f
+                    helmetChance = if (step >= 1) minOf(0.18f, 0.04f + (step - 1) * 0.02f) else 0f,
+                    maxMoles = when {
+                        score >= 500 -> 3
+                        score >= 200 -> 2
+                        else -> 1
+                    }
                 )
             },
             listener = listener
         )
     }
 
+    // satu tikus yang sedang muncul
+    private class ActiveMole(val hole: Int, val type: MoleType, var hitsLeft: Int)
+
+    // satu "slot" menjalankan siklusnya sendiri: muncul, menghilang, jeda, muncul lagi
+    private inner class Slot(val index: Int) {
+        var mole: ActiveMole? = null
+        var lastHole = -1
+        val spawnRunnable = Runnable { spawn(this) }
+        val hideRunnable = Runnable { hide(this, scheduleNext = true) }
+    }
+
+    private val slots = List(MAX_SLOTS) { Slot(it) }
     private val handler = Handler(Looper.getMainLooper())
 
     private var score = 0
     private var lives = START_LIVES
     private var timeLeft = durationSec ?: 0
-    private var activeHole = -1
-    private var activeType = MoleType.NORMAL
-    private var helmetHitsLeft = 1
-    private var lastHole = -1
     private var running = false
     private var finished = false
+
     // mode petunjuk: tikus pertama bertahan sampai dipukul
     var holdFirstMole = false
     private var firstHitDone = false
 
-    private val spawnRunnable = Runnable { spawnMole() }
-    private val hideRunnable = Runnable { hideMole(scheduleNext = true) }
     private val tickRunnable = object : Runnable {
         override fun run() {
             timeLeft--
@@ -110,31 +125,36 @@ class GameEngine private constructor(
             listener.onTimeChanged(timeLeft)
             handler.postDelayed(tickRunnable, 1000)
         }
-        handler.postDelayed(spawnRunnable, 500)
+        // tiap slot mulai dengan jeda berbeda supaya tidak serempak
+        slots.forEachIndexed { i, slot ->
+            handler.postDelayed(slot.spawnRunnable, 500L + i * 350L)
+        }
     }
 
     fun pause() {
         if (!running) return
         running = false
         handler.removeCallbacksAndMessages(null)
-        hideMole(scheduleNext = false)
+        slots.forEach { hide(it, scheduleNext = false) }
     }
 
     fun onHoleTapped(hole: Int) {
-        if (!running || hole != activeHole) return
+        if (!running) return
+        val slot = slots.firstOrNull { it.mole?.hole == hole } ?: return
+        val mole = slot.mole ?: return
 
         // tikus berhelm: pukulan pertama hanya merusak helm, tikus tetap muncul
-        if (activeType == MoleType.HELMET && helmetHitsLeft > 1) {
-            helmetHitsLeft--
+        if (mole.type == MoleType.HELMET && mole.hitsLeft > 1) {
+            mole.hitsLeft--
             listener.onHelmetHit(hole)
             return
         }
 
-        handler.removeCallbacks(hideRunnable)
-        listener.onMoleHit(activeHole, activeType)
+        handler.removeCallbacks(slot.hideRunnable)
+        listener.onMoleHit(hole, mole.type)
         firstHitDone = true
 
-        when (activeType) {
+        when (mole.type) {
             MoleType.NORMAL -> {
                 score += NORMAL_POINTS
                 listener.onScoreChanged(score)
@@ -154,19 +174,25 @@ class GameEngine private constructor(
             }
         }
 
-        hideMole(scheduleNext = true)
+        hide(slot, scheduleNext = true)
         if (lives <= 0) finish()
     }
 
-    private fun spawnMole() {
+    private fun spawn(slot: Slot) {
         if (!running) return
         val params = paramsFor(score)
 
-        var hole: Int
-        do {
-            hole = Random.nextInt(HOLE_COUNT)
-        } while (hole == lastHole)
-        lastHole = hole
+        // slot di atas batas tikus saat ini menunggu dulu (misalnya di Endless sebelum skor 200)
+        if (slot.index >= params.maxMoles) {
+            handler.postDelayed(slot.spawnRunnable, 700L)
+            return
+        }
+
+        // pilih lubang yang kosong dan bukan lubang terakhir slot ini
+        val occupied = slots.mapNotNull { it.mole?.hole }.toSet()
+        val candidates = (0 until HOLE_COUNT).filter { it !in occupied && it != slot.lastHole }
+        val hole = candidates.random()
+        slot.lastHole = hole
 
         val roll = Random.nextFloat()
         val bomb = params.bombChance
@@ -179,9 +205,7 @@ class GameEngine private constructor(
             else -> MoleType.NORMAL
         }
 
-        activeHole = hole
-        activeType = type
-        helmetHitsLeft = if (type == MoleType.HELMET) HELMET_HITS else 1
+        slot.mole = ActiveMole(hole, type, if (type == MoleType.HELMET) HELMET_HITS else 1)
 
         val upTime = if (type == MoleType.HELMET) {
             (params.moleUpTimeMs * HELMET_TIME_FACTOR).toLong()
@@ -189,17 +213,20 @@ class GameEngine private constructor(
             params.moleUpTimeMs
         }
         listener.onMoleShown(hole, type)
-        if (!(holdFirstMole && !firstHitDone)) {
-            handler.postDelayed(hideRunnable, upTime)
-        }
+
+        val hold = holdFirstMole && !firstHitDone && slot.index == 0
+        if (!hold) handler.postDelayed(slot.hideRunnable, upTime)
     }
 
-    private fun hideMole(scheduleNext: Boolean) {
-        if (activeHole == -1) return
-        listener.onMoleHidden(activeHole)
-        activeHole = -1
+    private fun hide(slot: Slot, scheduleNext: Boolean) {
+        val mole = slot.mole ?: return
+        slot.mole = null
+        listener.onMoleHidden(mole.hole)
         if (scheduleNext && running) {
-            handler.postDelayed(spawnRunnable, paramsFor(score).spawnIntervalMs)
+            // jeda sedikit diacak (±30%) supaya para tikus tidak muncul serempak
+            val base = paramsFor(score).spawnIntervalMs
+            val gap = (base * (0.7f + Random.nextFloat() * 0.6f)).toLong()
+            handler.postDelayed(slot.spawnRunnable, gap)
         }
     }
 

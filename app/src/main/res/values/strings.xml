@@ -46,7 +46,7 @@
     <string name="intro_golden">Tikus emas: +%1$d poin</string>
     <string name="intro_bomb">Bom: -1 nyawa. Jangan dipukul!</string>
     <string name="intro_endless_goal">Tanpa waktu dan target.\nBertahan selama mungkin!\nRekor: %1$d</string>
-    <string name="intro_endless_note">Tikus makin cepat seiring skor naik.\nGame berakhir saat nyawa habis.</string>
+    <string name="intro_endless_note">Tikus makin cepat dan makin banyak seiring skor naik.\nGame berakhir saat nyawa habis.</string>
     <string name="note_intro_level">Level pengenalan, santai dulu!</string>
     <string name="note_new_bomb">BARU: bom mulai muncul!</string>
     <string name="note_new_golden">BARU: tikus emas mulai muncul!</string>
@@ -83,7 +83,7 @@
     <!-- cara main -->
     <string name="howto_title">CARA MAIN</string>
     <string name="howto_goal_title">TUJUAN</string>
-    <string name="howto_goal_body">Pukul tikus yang muncul dari lubang sebelum menghilang. Capai target skor sebelum waktu habis.</string>
+    <string name="howto_goal_body">Pukul tikus yang muncul dari lubang sebelum menghilang. Di level tinggi, beberapa tikus bisa muncul bersamaan. Capai target skor sebelum waktu habis.</string>
     <string name="howto_normal_title">TIKUS BIASA</string>
     <string name="howto_normal_body">Pukul untuk mendapat %1$d poin.</string>
     <string name="howto_golden_title">TIKUS EMAS</string>
@@ -93,7 +93,7 @@
     <string name="howto_lives_title">NYAWA &amp; BINTANG</string>
     <string name="howto_lives_body">Kamu punya %1$d nyawa. Bintang yang didapat sama dengan sisa nyawa saat level selesai.</string>
     <string name="howto_endless_title">MODE ENDLESS</string>
-    <string name="howto_endless_body">Tanpa waktu dan target. Main sampai nyawa habis, tikus makin cepat seiring skor naik. Rekor tertinggi tersimpan.</string>
+    <string name="howto_endless_body">Tanpa waktu dan target. Main sampai nyawa habis; tikus makin cepat dan makin banyak seiring skor naik. Rekor tertinggi tersimpan.</string>
 
     <!-- layar loading -->
     <string name="splash_loading">MEMUAT %1$d%%</string>
@@ -148,4 +148,7 @@
     <string name="tutorial_lives">Hati adalah nyawamu. Jangan sampai habis!</string>
     <string name="settings_replay_tutorial">Ulangi Petunjuk</string>
     <string name="settings_tutorial_reset">Petunjuk akan muncul lagi di Level 1.</string>
+
+    <string name="note_multi_moles">BARU: beberapa tikus muncul bersamaan!</string>
+    <string name="tip_multi">Di level tinggi, beberapa tikus muncul bersamaan. Pilih yang paling bernilai!</string>
 </resources>

@@ -40,7 +40,7 @@
     <string name="intro_golden">Golden mole: +%1$d points</string>
     <string name="intro_bomb">Bomb: -1 life. Don\'t hit it!</string>
     <string name="intro_endless_goal">No time limit or target.\nSurvive as long as you can!\nBest: %1$d</string>
-    <string name="intro_endless_note">Moles get faster as your score rises.\nThe game ends when you run out of lives.</string>
+    <string name="intro_endless_note">Moles get faster and more numerous as your score rises.\nThe game ends when you run out of lives.</string>
     <string name="note_intro_level">Intro level, take it easy!</string>
     <string name="note_new_bomb">NEW: bombs start to appear!</string>
     <string name="note_new_golden">NEW: golden moles start to appear!</string>
@@ -75,7 +75,7 @@
     <!-- how to play -->
     <string name="howto_title">HOW TO PLAY</string>
     <string name="howto_goal_title">GOAL</string>
-    <string name="howto_goal_body">Whack the moles that pop out of the holes before they disappear. Reach the target score before time runs out.</string>
+    <string name="howto_goal_body">Whack the moles that pop out of the holes before they disappear. On higher levels, several moles can appear at the same time. Reach the target score before time runs out.</string>
     <string name="howto_normal_title">NORMAL MOLE</string>
     <string name="howto_normal_body">Hit it to earn %1$d points.</string>
     <string name="howto_golden_title">GOLDEN MOLE</string>
@@ -85,7 +85,7 @@
     <string name="howto_lives_title">LIVES &amp; STARS</string>
     <string name="howto_lives_body">You have %1$d lives. The stars you earn equal the lives you have left when the level is cleared.</string>
     <string name="howto_endless_title">ENDLESS MODE</string>
-    <string name="howto_endless_body">No time limit or target. Play until you run out of lives; moles get faster as your score rises. Your best score is saved.</string>
+    <string name="howto_endless_body">No time limit or target. Play until you run out of lives; moles get faster and more numerous as your score rises. Your best score is saved.</string>
 
     <!-- loading screen -->
     <string name="splash_loading">LOADING %1$d%%</string>
@@ -139,4 +139,7 @@
     <string name="tutorial_lives">Hearts are your lives. Don\'t lose them all!</string>
     <string name="settings_replay_tutorial">Replay Tutorial</string>
     <string name="settings_tutorial_reset">The tutorial will show again in Level 1.</string>
+
+    <string name="note_multi_moles">NEW: several moles pop up at the same time!</string>
+    <string name="tip_multi">On higher levels, several moles appear at once. Go for the most valuable ones!</string>
 </resources>
